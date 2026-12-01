@@ -1,0 +1,176 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+10.0,140850624,39,3611554.5,3719808.0,3320480,3740256,183846.3,_gemm_mha_v2_0x54bd578d96d04d9b0fabd99481c56d59
+9.7,137050816,208,658898.2,594832.0,454048,1344672,204317.6,sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_fused
+5.4,76739648,302,254104.8,96320.0,86880,1034048,226718.6,sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+5.0,71206368,302,235782.7,53712.0,50080,878624,252420.0,sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+4.9,68419648,86,795577.3,688016.0,29536,4770336,750406.5,cc_merge
+4.1,57907520,143,404947.7,384320.0,377696,702688,54421.4,trt_ampere_h16816gemm_128x256_ldg8_relu_stages_64x3_nn_v1
+3.3,46396608,86,539495.4,539280.0,534848,544736,2122.0,__myl_ReshGtrReplSeleReplAddReshTranReplSlicReplReshTranAddReshReshTranReshReshTran_0x7aa4c0e84d6c4ff7ffe3ac473f35c184_com
+2.8,39239008,91,431197.9,427904.0,421664,722944,31018.2,_gemm_mha_v2_0x80394032960b2e53f4eb3be4ebf8c624
+2.2,31505056,26,1211732.9,1257776.0,814400,1752160,212820.3,trt_ampere_h16816gemm_128x128_ldg8_stages_32x5_nn_v1
+2.0,27514368,13,2116489.8,2101952.0,2094912,2210176,31382.6,__myl_AddReshSlic_0xbcac17f7a8bf91e5d6f9ab42602033eb
+1.7,24684000,263,93855.5,53408.0,42208,465248,110252.1,"void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAMESPACE::VectorWrite2DTensorView<(unsigned char)0, (unsigned char)1, (bool)0, (unsigned int)8, float, __half, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::VectorRead2DTensorView<(unsigned char)1, (unsigned char)0, (bool)0, (unsigned int)8, float, __half, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::ThreadLevelElementwise<CUTENSOR_NAMESPACE::ElementwiseConfig2DCommonCase<CUTENSOR_NAMESPACE::GeneralUnarySmall<float>, CUTENSOR_NAMESPACE::GeneralBinary<float>, (int)2, (int)16, (int)128, (int)128, (signed char)8, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0>, float>, CUTENSOR_NAMESPACE::ElementwiseRuntimePLC3<__half, float, __half, float>::Params>(T4)"
+1.7,24553120,78,314783.6,264720.0,137568,534592,152862.1,sm50_xmma_pooling_fw_4d_FP16FP32NCHW_Max_execute_kernel_trt
+1.7,23966688,516,46447.1,57616.0,16832,73248,20293.0,sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+1.7,23631328,13,1817794.5,1817632.0,1816768,1819232,783.9,ResizeBicubicKernel
+1.6,22754688,104,218795.1,191808.0,189696,270240,35631.1,__myl_AddCastMeanSubMulMean_0x2afca99b0939f3684986a7d2e355e486
+1.6,22579136,2494,9053.4,7712.0,5664,21856,3625.0,sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+1.3,18965408,130,145887.8,149408.0,120672,245856,12332.9,trt_ampere_fp16_s16816gemm_fp16_128x128_ldg8_f2f_stages_32x5_nn_v1
+1.3,18772448,65,288806.9,124192.0,122528,771520,210432.2,trt_ampere_h16816gemm_128x128_ldg8_relu_stages_32x5_nn_v1
+1.3,18723072,258,72570.0,72480.0,69888,75104,906.0,_gemm_mha_v2_0x1c1d601659f52633f3568ec2bf3144ff
+1.3,18356896,172,106726.1,107280.0,67744,145952,31543.5,"void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAMESPACE::VectorWrite2DTensorView<(unsigned char)0, (unsigned char)1, (bool)1, (unsigned int)4, float, __half, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::VectorRead2DTensorView<(unsigned char)0, (unsigned char)1, (bool)1, (unsigned int)4, float, float, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::ThreadLevelElementwise<CUTENSOR_NAMESPACE::ElementwiseConfig1DCommonCase<CUTENSOR_NAMESPACE::GeneralUnarySmall<float>, CUTENSOR_NAMESPACE::GeneralBinary<float>, (int)1, (int)512, (int)1, (int)128, (signed char)4, (bool)1, (bool)0, (bool)1, (bool)0, (bool)0>, float>, CUTENSOR_NAMESPACE::ElementwiseRuntimePLC3<float, float, __half, float>::Params>(T4)"
+1.0,14066304,13,1082023.4,1068704.0,1055584,1134208,25983.3,__myl_MoveSlicReshTranSlicReshTranReshMoveReshMove_0x306bd68dcc1c9dc9aa46e378ad9335f6
+1.0,13808416,13,1062185.8,1052128.0,1047040,1109888,20835.7,__myl_AddReshSlic_0x3183b6a1961c007e4f8b2f8d7450a4a9
+1.0,13808128,86,160559.6,160560.0,156288,163808,1673.8,sm75_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8_strided_execute_kernel_trt
+0.9,12746240,13,980480.0,1059424.0,790240,1085440,133281.1,__myl_AddCastMeanSubMulMean_0x39b172d71283d9ce2f77e9dc05aab637
+0.9,12453248,91,136848.9,136416.0,134976,143328,1525.8,__myl_TranReshAddReshTranReshSlicSlicAddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0xefe2f3204ae6d3268e1ccdc2a6b3f523
+0.8,11628896,26,447265.2,386928.0,384256,564416,80856.4,__myl_AddCastMeanSubMulMean_0x03efe7912658416dcf8787338482cf68
+0.8,11605408,86,134946.6,134640.0,133344,141728,1217.6,__myl_ReplAddDivCastErfCastAddMulMul_0xdc0ff60a17017b3b1aa1cc669a3dcbdf_com_vec
+0.8,11524896,39,295510.2,186848.0,184160,512416,148851.0,sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize256x64x32_stage3_warpsize4x1x1_tensor16x8x16_execute_kernel_trt
+0.8,11463040,26,440886.2,341760.0,338496,650848,127209.6,trt_ampere_h16816gemm_256x128_ldg8_relu_stages_64x3_nn_v1
+0.8,11436640,13,879741.5,879840.0,874816,888192,3666.3,_gemm_mha_v2_0x8aaf24944f8f2ed42a76b5d68a65355e
+0.8,11317408,86,131597.8,131664.0,128832,134048,1188.3,sm80_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_strided_execute_kernel_trt
+0.8,10651936,78,136563.3,136000.0,133824,147936,2626.3,__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x5b8559fb785573bf8fe42509242d1557
+0.7,9930336,13,763872.0,763904.0,762368,764960,718.3,__myl_ReshTran_0x1ae6e9f81a0c6592a96a9b7c80bcd730
+0.7,9841440,86,114435.3,114064.0,113088,119712,1203.7,__myl_AddSqrtDivMulCastMulAddAddReshReshReshTranReshTran_0xa774a2856d62ec99066e3a8875c01906_com_vec
+0.7,9583136,86,111431.8,111536.0,109024,113952,1072.4,"void cuInt8::nhwcTonchw<__half, (int)32, (int)16, (int)2>(const __half *, T1 *, int, int, int, int, int, int)"
+0.6,9139232,78,117169.6,116224.0,114528,122976,2133.2,__myl_AddSqrtDivMulCastMulAddConcConcReshTranReshReshTran_0xbf56206b189e9f35dc4b6fd496791f82
+0.6,8734272,13,671867.1,671456.0,670176,677344,1836.1,_gemm_mha_v2_0x9e4084ff093aa87109f36249ab77482a
+0.6,8609088,13,662237.5,661792.0,658368,674016,3749.9,sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna8_alignc8_execute_kernel_trt
+0.6,8441920,13,649378.5,650176.0,636416,663488,9333.2,__myl_AddReshSlic_0x98e4c5db1169df61689817176a887691
+0.6,8244480,86,95866.0,95360.0,94336,100032,1445.7,__myl_AddSqrtDivMulCastMulAddReshTranResh_0x4493375ff37acc2a7f8da92a598572d4_com_vec
+0.6,8093920,13,622609.2,622560.0,622112,623168,336.3,__myl_AddSqrtDivMulCastMulAddReshTran_0xd04e782e9808773971373fe009bffcae
+0.6,8080000,86,93953.5,93808.0,91936,97984,1083.0,__myl_TranReshAddCastMeanSubMulMean_0xd950a338cb0a281998be2e5b110ca7f8_com_vec
+0.6,8068352,86,93818.0,93600.0,91680,100160,1394.1,__myl_ReshAddCastMeanSubMulMean_0x175ee00a95642a1a0c2894aed8701d13_com_vec
+0.6,7835712,86,91112.9,90896.0,89024,95424,1087.1,__myl_ReshReshAddReshTranReshTran_0x0edac5d4f39fd0b9b57cab005d4594ef_com_vec
+0.5,7712224,174,44323.1,45968.0,21408,67168,22513.2,"void xmma_trt::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_3<xmma_trt::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(T1, int)"
+0.5,7666560,13,589735.4,589632.0,589088,590688,461.2,__myl_AddSqrtDivMulCastMulAddReshTran_0x905bf013d0d3aafadf27e4bd18b1c2eb
+0.5,7475200,13,575015.4,574816.0,573920,577184,903.9,__myl_ReshTran_0x7c5d0786a102ceddef8f1b9f51b2d65f
+0.5,7208224,86,83816.6,83872.0,81920,84736,428.9,trt_ampere_h16816gemm_128x64_ldg8_nn_v1
+0.5,7182208,13,552477.5,545376.0,541696,589216,13903.4,__myl_Tran_0xb07e3b066d7d0a007602c8da870fd2d9
+0.5,7030208,13,540785.2,538592.0,527360,567392,11802.7,__myl_MoveSlicReshTranSlicReshTranReshMoveReshMove_0x894d24ad6d21a958dfc39d9991aafe72
+0.5,6936896,86,80661.6,80544.0,78720,83904,1034.1,__myl_ReplAddMeanSubMulMeanAddSqrtDivMulMulAddDivCastErfCastAddMulMul_0x21b8ec7c9ca8ec76a999a5640ea87e90_com_vec
+0.5,6922112,13,532470.2,530400.0,527072,548864,5712.3,__myl_AddReshTranReshAddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0xa774b6b97cb15a5f6dff8f206eb37588
+0.5,6847264,26,263356.3,261808.0,123264,465440,142606.1,sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x64x64_stage3_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+0.4,6177280,86,71828.8,71680.0,69696,74816,755.2,"void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAMESPACE::VectorWrite2DTensorView<(unsigned char)0, (unsigned char)1, (bool)0, (unsigned int)4, float, __half, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::VectorRead2DTensorView<(unsigned char)1, (unsigned char)0, (bool)0, (unsigned int)4, float, float, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::ThreadLevelElementwise<CUTENSOR_NAMESPACE::ElementwiseConfig2DSpecificCase<CUTENSOR_NAMESPACE::GeneralUnarySmall<float>, CUTENSOR_NAMESPACE::GeneralBinary<float>, (int)2, (int)32, (int)32, (int)128, (signed char)4, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)844437815230467, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)844437815230467, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0>, float>, CUTENSOR_NAMESPACE::ElementwiseRuntimePLC3<float, float, __half, float>::Params>(T4)"
+0.4,5390176,13,414628.9,444224.0,255168,444928,54669.8,__myl_AddSqrtDivMulCastMulAddConcConcReshTran_0x156867ee984127e46fcd6fd382251d80
+0.4,5382880,13,414067.7,414016.0,407360,420064,3188.8,__myl_CastMeanSubMulMean_0x5e3d88b8b24d28527b9f9e33def26074
+0.4,5331584,13,410121.8,373856.0,372352,631872,89139.7,_gemm_mha_v2_0x835d51c3979e9b87816b7ccc6d689083
+0.4,5251808,13,403985.2,402848.0,401664,413536,3285.9,__myl_TranAdd_0xc64ed37a6fa123c0ebe4122e8014cd49
+0.3,4900640,13,376972.3,376672.0,375296,379104,1043.4,__myl_ReshTran_0x256fd1189d4a95e97c90b8c0641c23e7
+0.3,4741088,13,364699.1,357408.0,356000,449504,25531.8,sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize96x64x32_stage4_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+0.3,4715584,13,362737.2,362688.0,362272,363296,330.7,__myl_ReplAddTran_0x8133b354e5254f0fe1ae2bc143a8294c
+0.3,4678176,13,359859.7,355968.0,354400,397184,11558.0,sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize64x96x32_stage3_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+0.3,4436512,13,341270.2,342752.0,327968,345984,4786.0,__myl_TranResh_0x17fb22f4979d2e3479700f360150974e
+0.3,4325312,13,332716.3,314048.0,313376,464992,47395.1,__myl_AddSqrtDivMulCastMulAddReshTran_0xd9d5b896eab796b4625ebf078a101373
+0.3,4201024,13,323155.7,318688.0,317600,352448,11511.8,__myl_MoveSlicReshTranSlicReshTranReshMoveReshMove_0x24c2b2013ecc2467813495884b9a5850
+0.3,4103680,86,47717.2,47584.0,46304,49760,689.2,__myl_Tran_0x435de03d587ea3855733226259057014_com
+0.3,4037440,86,46947.0,46800.0,32096,75616,11864.9,upsample_mask
+0.3,3858432,13,296802.5,247200.0,223456,426112,78060.2,trt_ampere_h16816gemm_128x128_ldg8_relu_stages_32x5_tn_v1
+0.3,3803776,13,292598.2,277952.0,276512,362240,30794.8,__myl_Tran_0xd90014fda6ae0f796338fa8e65feeabe
+0.3,3646528,86,42401.5,42368.0,41696,43808,320.2,_gemm_mha_v2_0x2f9370ddbd6766de7dd51fa66b3e6eed
+0.3,3642976,86,42360.2,42240.0,41696,43648,427.0,_gemm_mha_v2_0x8986c332eca24a049016358b7c91817b
+0.3,3602432,13,277110.2,276608.0,274560,284032,2554.4,_gemm_mha_v2_0xc4bf951cce64f140d21a0dba8e8c8c73
+0.3,3596960,13,276689.2,274880.0,272736,293376,5473.5,__myl_Tran_0xdc6d52d1a7eb65ae7e5cf13810841ef3
+0.2,3491296,13,268561.2,267840.0,266208,275296,2722.1,__myl_TranReshAddReshTranReshAddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x7753a52642771f5a757d2ba9f76cafd8
+0.2,3302144,13,254011.1,254432.0,249408,259296,2705.6,preprocess
+0.2,3261600,13,250892.3,250368.0,246144,254528,2397.8,"void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAMESPACE::VectorWrite2DTensorView<(unsigned char)0, (unsigned char)1, (bool)0, (unsigned int)4, float, __half, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::VectorRead2DTensorView<(unsigned char)1, (unsigned char)0, (bool)0, (unsigned int)4, float, float, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::ThreadLevelElementwise<CUTENSOR_NAMESPACE::ElementwiseConfig2DSmallMode0<CUTENSOR_NAMESPACE::GeneralUnarySmall<float>, CUTENSOR_NAMESPACE::GeneralBinary<float>, (int)2, (int)4, (int)256, (int)128, (signed char)4, (bool)0, (bool)0, (bool)0, (bool)0, (bool)1>, float>, CUTENSOR_NAMESPACE::ElementwiseRuntimePLC3<float, float, __half, float>::Params>(T4)"
+0.2,2980768,86,34660.1,28000.0,11904,183712,24943.2,cc_compress
+0.2,2763456,13,212573.5,199840.0,198912,366368,46211.4,__myl_MaxrSubExpSumDivMul_0x302ee4219677a8795a65b603df7288f6
+0.2,2732992,13,210230.2,206080.0,203296,241856,10895.8,__myl_AddSqrtDivMulCastMulAddReshTranReshReshTran_0x20ac04cb442126b8d7f87f34a1783704
+0.2,2697280,86,31363.7,31008.0,30240,34368,967.3,sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_t1r1s1_execute_kernel_trt
+0.2,2642720,13,203286.2,202048.0,200960,210272,2817.8,__myl_TranAdd_0x4745528442dd1ca9b4c4896b2d3d7a69
+0.2,2545664,86,29600.7,29424.0,28672,31424,740.4,sm70_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x16x8_stage1_warpsize4x1x1_g1_ffma_aligna4_alignc4_execute_kernel_trt
+0.2,2340160,13,180012.3,180544.0,170656,183296,3043.6,__myl_TranResh_0x88488ffd62191a4aa8f8e015f510f804
+0.2,2243648,13,172588.3,195232.0,141184,199040,27557.4,__myl_Tran_0xe5f7b5646665aa9c8f0801f4260a487e
+0.1,2114816,13,162678.2,163712.0,157600,167232,3353.0,__myl_TranResh_0x2420bed7cecd82849a67d18abaf62442
+0.1,2053920,13,157993.8,157568.0,153856,161504,2307.2,__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0xc405a550f3bb427afc06c052ac0b99be
+0.1,1913856,26,73609.8,73632.0,71648,75840,1141.3,"void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAMESPACE::VectorWrite2DTensorView<(unsigned char)0, (unsigned char)1, (bool)0, (unsigned int)4, float, float, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::VectorRead2DTensorView<(unsigned char)1, (unsigned char)0, (bool)0, (unsigned int)4, float, __half, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::ThreadLevelElementwise<CUTENSOR_NAMESPACE::ElementwiseConfig2DSpecificCase<CUTENSOR_NAMESPACE::GeneralUnarySmall<float>, CUTENSOR_NAMESPACE::GeneralBinary<float>, (int)2, (int)32, (int)32, (int)128, (signed char)4, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)844437815230467, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)844437815230467, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0>, float>, CUTENSOR_NAMESPACE::ElementwiseRuntimePLC3<__half, float, float, float>::Params>(T4)"
+0.1,1895840,86,22044.7,18448.0,12448,48160,9207.9,cc_init
+0.1,1823488,13,140268.3,139072.0,136128,152640,4475.4,__myl_Tran_0x245892c44e85076645724f0174ee4083
+0.1,1817408,13,139800.6,138560.0,137888,153600,4197.0,"void cuInt8::nhwcTonchw<float, (int)32, (int)16, (int)2>(const __half *, T1 *, int, int, int, int, int, int)"
+0.1,1804128,13,138779.1,138304.0,132864,145920,3001.7,__myl_TranReshMove_0x0507203f5acaa044a4c80941799ad1c0
+0.1,1776544,13,136657.2,135712.0,135136,142592,2250.1,__myl_TranReshAddReshTranResh_0xf0d7c2b9b1c288963219a23ed2f4dc08
+0.1,1733728,13,133363.7,133184.0,132512,135712,824.4,__myl_TranReshAddReshTranReshSlicSlicTranAdd_0xac1bada918820b51388cb0c1342d4dba
+0.1,1731104,13,133161.8,118048.0,117024,189024,29023.8,__myl_AddSqrtDivMulCastMulAddReplReplConcReplReplConcReshTranReshReshTran_0x38766c4f0afc502ce94ce5518d0bb775
+0.1,1705920,13,131224.6,127072.0,125824,178848,14393.7,_gemm_mha_v2_0x28babdc206f422c243f3bedc6e81f78e
+0.1,1577184,86,18339.3,17760.0,12928,27488,4147.3,cc_largest
+0.1,1575488,26,60595.7,60480.0,59488,63008,572.7,"void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAMESPACE::VectorWrite2DTensorView<(unsigned char)0, (unsigned char)1, (bool)0, (unsigned int)4, float, __half, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::VectorRead2DTensorView<(unsigned char)0, (unsigned char)1, (bool)0, (unsigned int)4, float, __half, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::ThreadLevelElementwise<CUTENSOR_NAMESPACE::ElementwiseConfig2DCommonCase<CUTENSOR_NAMESPACE::GeneralUnarySmall<float>, CUTENSOR_NAMESPACE::GeneralBinary<float>, (int)2, (int)32, (int)32, (int)128, (signed char)4, (bool)1, (bool)0, (bool)1, (bool)0, (bool)0>, float>, CUTENSOR_NAMESPACE::ElementwiseRuntimePLC3<__half, float, __half, float>::Params>(T4)"
+0.1,1569952,86,18255.3,18272.0,17952,18848,169.7,__myl_MoveMeanSubMulMeanAddSqrtDivMulMulAddDivCastErfCastAddMulMul_0x70193f3217cbb97bb6370428994613c4_com_vec
+0.1,1564352,13,120334.8,133760.0,94080,136064,19219.9,__myl_AddCastMeanSubMulMean_0xd95034efbba2dda6bc2fd962fdf8d800
+0.1,1492000,86,17348.8,17216.0,16768,18496,418.6,__myl_SlicReshGtrCastGtrCastSumSum_0xb20db48c92a6934e1b117b70f2d5905a_com_vec
+0.1,1378752,172,8016.0,6240.0,1920,26464,6433.6,reset_stats
+0.1,1367808,13,105216.0,104864.0,103904,108896,1405.8,__myl_TranAdd_0xb8515785cf11b34b143f541076460606
+0.1,1072128,13,82471.4,82336.0,80832,84576,1121.2,__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x4e7b8e28f492f2118345746f218ea4ec
+0.1,1013280,86,11782.3,11680.0,11424,12768,277.5,__myl_ReshGtrReshCastReshSlicCastReplCastGathSlicGathReshCastReshCastDivGtrSeleEqlGtrOrReshSeleEtc_0xdb026af70127b477b93a75070136c1de_com
+0.1,1004896,174,5775.3,5728.0,5120,6592,180.1,void xmma_trt::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_1<xmma_trt::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(T1)
+0.1,1004192,174,5771.2,5728.0,2944,6624,361.9,void xmma_trt::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_0<xmma_trt::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(T1)
+0.1,966560,13,74350.8,74880.0,71520,79424,2319.5,__myl_Tran_0x864380cd944e0ac1de2755c6d161069a
+0.1,964800,13,74215.4,70560.0,55776,90976,16134.5,__myl_AddSqrtDivMulCastMulAddReplReplConcReplReplConcReshTranReshReshTran_0x6185df5de66120ec7629cd3f509ce20e
+0.1,957280,13,73636.9,73600.0,67072,76672,2311.3,__myl_TranReshMove_0x2ae98363f42f64af2dd7a4f0f080eb5c
+0.1,948768,13,72982.2,72992.0,72544,73248,174.5,generatedNativePointwise
+0.1,916512,86,10657.1,10208.0,9504,13312,1027.8,__myl_MoveSlicSlicAddSlicAddSlicAddDivSubMulSlicSlicAddSlicAddSlicAddDivAddSqrtDivMulMulAddDivErfEtc_0x1b1214ce880f682a3e32b395003be70a_com_vec
+0.1,897984,13,69075.7,67904.0,67008,75744,2444.2,__myl_TranReshAddReshTranReshSlicSlicAddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x8e60774318e463dd95e1233b3435bbed
+0.1,897216,13,69016.6,68736.0,68224,70816,821.7,__myl_TranReshAddReshTranResh_0xe150c407d7c71c4191485a0f1622fcd3
+0.1,828032,86,9628.3,9600.0,9440,11104,180.2,"void cuInt8::nchwTonhwc<float, (int)32, (int)4, (int)2>(const T1 *, __half *, int, int, int, int, int, int, int, int)"
+0.1,770272,215,3582.7,3904.0,2624,4928,756.4,"void genericReformat::copyPackedKernel<float, __half, (bool)1, (bool)1, genericReformat::IdentityCoordMapper<(int)1>, (int)1>(unsigned int, unsigned int, const void *, genericReformat::ArrayN<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayN<T6>, int, int, int, const float *, void *, genericReformat::ArrayN<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayN<T6>, int, int, int, const float *, T5)"
+0.1,763552,13,58734.8,54432.0,53824,83424,10876.5,__myl_AddTran_0x3a0e7916d7807ff039d2ca777358b184
+0.1,716608,86,8332.7,8256.0,8096,8736,159.5,sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x16_aligna4_alignc4_execute_kernel_trt
+0.1,708384,86,8237.0,8160.0,8064,8832,214.6,sm75_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x16x32_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna8_alignc8_execute_kernel_trt
+0.0,626112,174,3598.3,3584.0,3072,4960,151.3,"void xmma_trt::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_2<xmma_trt::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(T1, int)"
+0.0,593312,13,45639.4,44800.0,44096,50016,1842.9,__myl_TranReshMove_0x1bef821c8b24aba060a4822f48940743
+0.0,552256,172,3210.8,3312.0,2784,3968,363.0,__myl_Move_0x2d385992249a3e2a3d7fc89710eaa464
+0.0,549696,129,4261.2,4320.0,3520,5696,486.6,"void genericReformat::copyVectorizedKernel<double, float, __half, (bool)1, (bool)0, (int)1>(unsigned int, const void *, genericReformat::ArrayN<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayN<T6>, int, const float *, void *, genericReformat::ArrayN<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayN<T6>, int, const float *)"
+0.0,545120,129,4225.7,4256.0,3424,5984,496.9,__myl_AddCastMeanSubMulMean_0xc4269042cd81ba11f52bb04e53432bb5_vec
+0.0,542048,86,6302.9,6336.0,4960,6784,378.8,__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x4e86eb05bd746cd97a7bb648560c63fa_vec
+0.0,501376,13,38567.4,38464.0,38176,39968,451.6,trt_ampere_h16816gemm_256x128_ldg8_relu_stages_32x3_nn_v1
+0.0,499776,86,5811.3,5952.0,4832,6496,365.7,__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x4e86eb05bd746cd97a7bb648560c63fa_com_vec
+0.0,497184,129,3854.1,3776.0,3136,5760,501.6,__myl_AddCastMeanSubMulMean_0xc4269042cd81ba11f52bb04e53432bb5_com_vec
+0.0,493664,13,37974.2,37568.0,37344,40256,895.8,__myl_CastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x04dad817faa36eef4d4030201561c3a3
+0.0,439072,86,5105.5,4800.0,4704,8992,677.3,"void genericReformat::copyVectorizedKernel<double, __half, float, (bool)1, (bool)0, (int)1>(unsigned int, const void *, genericReformat::ArrayN<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayN<T6>, int, const float *, void *, genericReformat::ArrayN<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayN<T6>, int, const float *)"
+0.0,411584,86,4785.9,4736.0,4672,5568,162.8,__myl_AddSqrtDivMulCastMulAddReshTranReshAddReshReshTran_0x15e694e2df56762df17357649ecfbbe9_vec
+0.0,369632,86,4298.0,4160.0,3936,5056,306.6,_gemm_mha_v2_0xf91bea2c9b19b32b8770de78370fdca7
+0.0,360704,13,27746.5,27712.0,27552,28032,168.6,ResizeVectorizedH2x4NearestKernel
+0.0,347232,86,4037.6,4000.0,3904,4384,131.4,_gemm_mha_v2_0x3c7fe48c536b8bb46d13c016f279a761
+0.0,307040,86,3570.2,3520.0,3456,4352,177.8,__myl_AddSqrtDivMulCastMulAddReshTranReshAddReshReshTran_0x15e694e2df56762df17357649ecfbbe9_com_vec
+0.0,287360,86,3341.4,3328.0,3168,3744,97.7,__myl_Topk_0x6217bd92737464b244a7abfa9778e5db_com
+0.0,265952,43,6184.9,6176.0,6112,6528,71.7,__myl_MoveEqlReshEqlReshEqlReshEqlReshEqlReshSlicSlicMulMulAddMulCosReshSinReshConcReplAddSeleAddEtc_0xf0732959b4553abda9f898666a0b52c6
+0.0,256384,43,5962.4,5856.0,5760,7136,256.9,__myl_AddSqrtDivMulCastMulAddReshTranReshAddReshReshTran_0x1674f60d4fdb528a4c584c1846378ea1_vec
+0.0,244320,43,5681.9,5632.0,5376,6080,223.7,__myl_ReshReshTran_0x430d3fe844f6668c0eba0cfb2139fb9d_vec
+0.0,238400,86,2772.1,2752.0,2688,3712,110.6,"void genericReformat::copyPackedKernel<__half, float, (bool)1, (bool)1, genericReformat::IdentityCoordMapper<(int)1>, (int)1>(unsigned int, unsigned int, const void *, genericReformat::ArrayN<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayN<T6>, int, int, int, const float *, void *, genericReformat::ArrayN<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayN<T6>, int, int, int, const float *, T5)"
+0.0,233536,43,5431.1,5024.0,4800,6400,596.6,__myl_ReshReshTranReshAddCastMeanSubMulMean_0x4ef0078dd67197df273481f4f497f200_vec
+0.0,227680,43,5294.9,5120.0,5024,6144,311.1,__myl_MoveEqlReshEqlReshEqlReshEqlReshEqlReshSlicSlicMulMulAddMulCosReshSinReshConcReplAddSeleAddEtc_0xf0732959b4553abda9f898666a0b52c6_com
+0.0,215968,43,5022.5,5408.0,4192,5696,564.9,__myl_ReshReshTranReshAddCastMeanSubMulMean_0x4ef0078dd67197df273481f4f497f200_com_vec
+0.0,213856,43,4973.4,4928.0,4832,5344,126.1,__myl_AddSqrtDivMulCastMulAddReshTranReshAdd_0x5009130e59398f055afb7303706ee9df_vec
+0.0,211328,43,4914.6,4896.0,4800,5440,110.9,__myl_AddSqrtDivMulCastMulAddReshTranReshSlicSlicSlicGathSlicSlic_0x4d445c983854e6fa127a7c3b85dbf19d
+0.0,210880,43,4904.2,4832.0,4704,5472,158.8,__myl_ReshReshTran_0x430d3fe844f6668c0eba0cfb2139fb9d_com_vec
+0.0,199104,86,2315.2,2272.0,2208,2816,107.5,__myl_SigmSlicSlic_0xe0ea0524039606be79048aa1941594bd_com
+0.0,191392,86,2225.5,2112.0,2048,7328,760.7,__myl_Conc_0x75ca261425ab9a06635b6604a0b987e3_com
+0.0,187456,43,4359.4,4352.0,4064,4960,152.8,__myl_AddSqrtDivMulCastMulAddReshTranReshAdd_0x5009130e59398f055afb7303706ee9df_com_vec
+0.0,184672,43,4294.7,4288.0,4256,4352,30.1,__myl_ReplReshReplReshIotaCastReshSlicReplReshIotaCastReshSlicReplReshConcCastSlicReplReshSlicEtc_0x398631c2316ca8be1566196066252535
+0.0,184192,43,4283.5,4256.0,4192,4608,86.5,__myl_AddSqrtDivMulCastMulAddReshTranReshSlicSlicSlicGathSlicSlic_0x4d445c983854e6fa127a7c3b85dbf19d_com
+0.0,184000,43,4279.1,4064.0,3936,5152,348.7,__myl_AddSqrtDivMulCastMulAddReshTranReshAddReshReshTran_0x1674f60d4fdb528a4c584c1846378ea1_com_vec
+0.0,173216,43,4028.3,4000.0,3936,4640,136.0,__myl_MoveReshTranReshTranReshMove_0xc83470d4ba432c4732ba11defea12010
+0.0,166880,43,3880.9,3872.0,3808,3968,34.4,__myl_ReshAddReshSlicMove_0xdb740555e672e6b6033236db1ab66542
+0.0,163584,43,3804.3,3968.0,2752,4864,677.6,__myl_ReshTranReshMove_0xb2b96026a85d534f4b1d5eab203f1b54_com_vec
+0.0,160736,43,3738.0,3808.0,3264,4384,236.8,__myl_MoveReshTranReshTranReshMove_0xc0d7522a7b0ba8e70222c6b563fbb739_vec
+0.0,159584,43,3711.3,3680.0,3584,4160,118.8,__myl_ReshAddReshSlicMove_0xdb740555e672e6b6033236db1ab66542_com
+0.0,155648,43,3619.7,3616.0,3552,3712,39.6,__myl_ReshMulSlicReplReshScat_0x2c3dd8e6b7726cd68f36706fa3ac935f
+0.0,151968,43,3534.1,3520.0,3488,3584,28.2,__myl_CastMeanSubMulMean_0x611d89bea7e1cadc25271033753f251f_vec
+0.0,148160,43,3445.6,3392.0,3360,4512,188.6,__myl_MoveReshTranReshTranReshMove_0xc83470d4ba432c4732ba11defea12010_com
+0.0,144672,43,3364.5,3296.0,3200,3776,152.8,__myl_ReshTranReshMove_0xb2b96026a85d534f4b1d5eab203f1b54_vec
+0.0,144352,43,3357.0,3328.0,3264,3552,79.9,__myl_ReshTranReshMove_0x1e726d888b3cd2c4255da8b3b89c4172_vec
+0.0,140832,43,3275.2,3264.0,3200,3392,41.2,__myl_ReshMulSlicReplReshScat_0x2c3dd8e6b7726cd68f36706fa3ac935f_com
+0.0,139200,43,3237.2,3232.0,3168,3296,30.4,__myl_CastMeanSubMulMean_0x611d89bea7e1cadc25271033753f251f_com_vec
+0.0,134848,43,3136.0,3200.0,2816,3328,140.2,__myl_SlicReshMulSlicReplReshScat_0xd2f3f6673215c82aa07bff1886026436
+0.0,134560,43,3129.3,3072.0,2624,4128,426.2,__myl_MoveReshTranReshTranReshMove_0xc0d7522a7b0ba8e70222c6b563fbb739_com_vec
+0.0,128864,43,2996.8,2976.0,2912,3968,162.4,__myl_ReshTranReshMove_0x163eee8f11479b196a8f3bc0c45aa72a
+0.0,124608,43,2897.9,2912.0,2816,2976,31.5,__myl_ReplReshReplReshIotaCastReshSlicReplReshIotaCastReshSlicReplReshConcCastSlicReplReshSlicEtc_0x398631c2316ca8be1566196066252535_com
+0.0,122112,43,2839.8,2784.0,2720,3808,222.6,__myl_ReshTranReshMove_0x1e726d888b3cd2c4255da8b3b89c4172_com_vec
+0.0,119904,43,2788.5,2816.0,2336,2880,138.7,__myl_SlicReshMulSlicReplReshScat_0xd2f3f6673215c82aa07bff1886026436_com
+0.0,105472,43,2452.8,2432.0,2400,2752,64.3,__myl_ReshTranReshMove_0x163eee8f11479b196a8f3bc0c45aa72a_com
+0.0,101056,43,2350.1,2496.0,2016,2752,238.6,__myl_Move_0xc26d195a13e477257d46e94576ecb3b0_com
+0.0,100800,43,2344.2,2496.0,2016,2592,230.9,__myl_Move_0xc26d195a13e477257d46e94576ecb3b0
+0.0,88896,43,2067.3,2080.0,2016,2144,29.7,__myl_MulAdd_0x80a139c44e6c2e1255d6715d9e242257
+0.0,88800,43,2065.1,2048.0,2016,2240,39.1,__myl_MulAdd_0x80a139c44e6c2e1255d6715d9e242257_com
+0.0,76576,13,5890.5,5984.0,4832,6112,325.9,"void genericReformat::copyPackedKernel<float, __half, (bool)1, (bool)1, genericReformat::ArrayN<(int)4>, (int)4>(unsigned int, unsigned int, const void *, genericReformat::ArrayN<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayN<T6>, int, int, int, const float *, void *, genericReformat::ArrayN<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayN<T6>, int, int, int, const float *, T5)"

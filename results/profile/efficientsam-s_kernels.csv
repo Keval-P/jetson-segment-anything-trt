@@ -1,0 +1,83 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+40.1,471210528,156,3020580.3,3184000.0,2794048,3215424,195233.2,_gemm_mha_v2_0x04478f4f85575e2c883111c5c0457a52
+7.7,90281952,156,578730.5,580160.0,548768,603360,12610.8,sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_fused
+6.2,73220352,328,223232.8,53200.0,51328,596992,189907.4,sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+6.1,71144352,86,827259.9,604064.0,29120,7012544,981027.7,cc_merge
+5.3,61673376,156,395342.2,381648.0,376224,685920,45337.1,trt_ampere_h16816gemm_128x256_ldg8_relu_stages_64x3_nn_v1
+3.7,42982944,86,499801.7,500192.0,489696,504096,2662.7,__myl_SubMulAddSqrtDivMulCastAddReshMulAddDivCastErfCastAddMulMulMean_0x0bab683be8518aea0ef893aa9d27c070_com_vec
+3.2,37163456,273,136129.9,135392.0,133344,152480,3163.2,__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x46f7ce1c1f473d0ff4bcfecc59c82ae1
+2.1,24399200,86,283711.6,283728.0,280832,287072,1569.2,__myl_ReplReshTranReplSlicReplReshTranAddReshReshTranReshReshTranCast_0xbc7644291dd802345eb9e655d3992279_com
+1.9,22169216,430,51556.3,58720.0,11424,72384,19882.9,sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+1.6,19352224,156,124052.7,124096.0,121184,125312,600.8,trt_ampere_h16816gemm_128x128_ldg8_relu_stages_32x5_nn_v1
+1.6,18785216,258,72810.9,72960.0,70272,75136,916.7,_gemm_mha_v2_0x4d64f2413ac3f0a1b89641883a485d0d
+1.4,16507168,86,191943.8,192000.0,189696,194016,1040.5,__myl_MoveDivCastErfCastAddMulMul_0x6f580f7fcfcac8e22ec0392564de2705_com
+1.3,15498592,172,90108.1,89248.0,86528,97632,2675.7,sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+1.2,14205920,86,165185.1,165152.0,160384,169760,1874.5,sm75_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8_strided_execute_kernel_trt
+1.2,13962272,1376,10147.0,8752.0,5632,23584,4084.1,sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+1.1,13466656,86,156589.0,156544.0,155648,158560,554.8,__myl_AddSqrtDivMulCastMulAddReshTranReshTranReshCast_0x24aefb99e16f03c4d37d817b3ea31ed1_com
+1.1,12800832,13,984679.4,984800.0,981440,989408,1995.5,sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna8_alignc8_execute_kernel_trt
+1.0,11578656,86,134635.5,134608.0,133760,136064,534.3,__myl_CastCastAddReshReshTranReshReshTran_0x5a444154f15237429bf4c69aad101fd4_com_vec
+1.0,11274176,86,131095.1,131008.0,129184,134240,1018.7,__myl_ReshCastMean_0xd29b6b5669e3843457b212a052279d2d_com_vec
+0.9,11132672,86,129449.7,129440.0,125280,135328,2113.9,sm80_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_strided_execute_kernel_trt
+0.8,9979168,86,116036.8,116080.0,114112,119648,869.9,__myl_AddSqrtDivMulCastMulAddReshReshAddReshTranReshTran_0x91d02d1aa96ce24b19d0f7e115134f55_com_vec
+0.7,8159776,86,94881.1,94880.0,93344,97120,858.4,__myl_TranReshAddCastMeanSubMulMean_0xd950a338cb0a281998be2e5b110ca7f8_com_vec
+0.7,8083328,86,93992.2,94144.0,91264,100512,1354.4,__myl_ReshAddCastMeanSubMulMean_0x175ee00a95642a1a0c2894aed8701d13_com_vec
+0.6,7533440,86,87598.1,86704.0,58784,141312,22605.4,upsample_mask
+0.6,7405696,860,8611.3,8448.0,7392,11744,987.7,sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x16_fused
+0.6,7137856,86,82998.3,83008.0,81376,83808,364.4,trt_ampere_h16816gemm_128x64_ldg8_nn_v1
+0.6,6982976,86,81197.4,81184.0,80128,82624,512.6,"void cuInt8::nhwcTonchw<__half, (int)32, (int)32, (int)2>(const __half *, T1 *, int, int, int, int, int, int)"
+0.5,6237536,86,72529.5,72416.0,71424,74528,734.6,"void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAMESPACE::VectorWrite2DTensorView<(unsigned char)0, (unsigned char)1, (bool)0, (unsigned int)4, float, __half, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::VectorRead2DTensorView<(unsigned char)1, (unsigned char)0, (bool)0, (unsigned int)4, float, float, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::ThreadLevelElementwise<CUTENSOR_NAMESPACE::ElementwiseConfig2DSpecificCase<CUTENSOR_NAMESPACE::GeneralUnarySmall<float>, CUTENSOR_NAMESPACE::GeneralBinary<float>, (int)2, (int)32, (int)32, (int)128, (signed char)4, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)844437815230467, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)844437815230467, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0>, float>, CUTENSOR_NAMESPACE::ElementwiseRuntimePLC3<float, float, __half, float>::Params>(T4)"
+0.4,4593568,86,53413.6,53328.0,50848,54624,627.4,"void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAMESPACE::VectorWrite2DTensorView<(unsigned char)0, (unsigned char)1, (bool)0, (unsigned int)8, float, __half, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::VectorRead2DTensorView<(unsigned char)1, (unsigned char)0, (bool)0, (unsigned int)8, float, __half, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::ThreadLevelElementwise<CUTENSOR_NAMESPACE::ElementwiseConfig2DCommonCase<CUTENSOR_NAMESPACE::GeneralUnarySmall<float>, CUTENSOR_NAMESPACE::GeneralBinary<float>, (int)2, (int)16, (int)128, (int)128, (signed char)8, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0>, float>, CUTENSOR_NAMESPACE::ElementwiseRuntimePLC3<__half, float, __half, float>::Params>(T4)"
+0.4,4586208,13,352785.2,342880.0,341600,396128,19089.1,sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS_execute_kernel_trt
+0.3,3687392,172,21438.3,21184.0,20576,23616,757.2,sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16_fused
+0.3,3221760,13,247827.7,246848.0,243424,259168,3930.1,preprocess
+0.3,3190368,13,245412.9,245024.0,242592,253088,2718.4,"void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAMESPACE::VectorWrite2DTensorView<(unsigned char)0, (unsigned char)1, (bool)0, (unsigned int)4, float, __half, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::VectorRead2DTensorView<(unsigned char)1, (unsigned char)0, (bool)0, (unsigned int)4, float, float, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::ThreadLevelElementwise<CUTENSOR_NAMESPACE::ElementwiseConfig2DSmallMode0<CUTENSOR_NAMESPACE::GeneralUnarySmall<float>, CUTENSOR_NAMESPACE::GeneralBinary<float>, (int)2, (int)4, (int)256, (int)128, (signed char)4, (bool)0, (bool)0, (bool)0, (bool)0, (bool)1>, float>, CUTENSOR_NAMESPACE::ElementwiseRuntimePLC3<float, float, __half, float>::Params>(T4)"
+0.3,3015936,86,35069.0,35120.0,34048,35904,415.2,_gemm_mha_v2_0x419458a2b9288e9ef24d9e7c05349607
+0.3,2978496,86,34633.7,26624.0,11584,214560,30628.8,cc_compress
+0.3,2968384,86,34516.1,34480.0,33696,35488,297.0,_gemm_mha_v2_0x327a0bf22c59f6f6ac57d1042c701847
+0.2,1936096,86,22512.7,22592.0,17024,23456,689.7,"void genericReformat::copyPackedKernel<__half, float, (bool)1, (bool)1, genericReformat::IdentityCoordMapper<(int)4>, (int)4>(unsigned int, unsigned int, const void *, genericReformat::ArrayN<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayN<T6>, int, int, int, const float *, void *, genericReformat::ArrayN<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayNWithReducedDivisors<T6>, genericReformat::ArrayN<T6>, int, int, int, const float *, T5)"
+0.2,1832320,86,21306.0,17168.0,12416,44192,9123.4,cc_init
+0.2,1810432,13,139264.0,138816.0,136480,145728,2816.5,__myl_TranAddReshMoveCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x04118ec8e983263fa2c14b728278ab54
+0.2,1779488,13,136883.7,135328.0,133952,143552,3166.8,__myl_AddReshCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x5e915697568ed5226cd6055121e7343f
+0.2,1771488,13,136268.3,135520.0,134816,145120,2729.0,__myl_ReshReshAddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0xca2cafbe7e641f2ea0cff403c94c7e4f
+0.1,1695456,86,19714.6,19696.0,19040,20352,242.8,__myl_CastReshSlicCastReplCastGathTranReshSlicGathCast_0xe092ed891d88a3a106154045d9648318_com
+0.1,1575584,86,18320.7,17648.0,12832,27168,4101.6,cc_largest
+0.1,1513152,172,8797.4,8928.0,7680,9920,557.9,sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+0.1,1316960,26,50652.3,48400.0,46784,62080,5505.1,__myl_MoveMeanSubMulMeanAddSqrtDivMulMulAdd_0xa70b4cef7242a54baa9ed02b727188f2
+0.1,1301472,172,7566.7,6176.0,1856,19296,5996.4,reset_stats
+0.1,1287424,13,99032.6,98880.0,98336,100800,654.9,__myl_AddReshReshReshTran_0xaa527031b93933e81e472985dfbf9556
+0.1,1189792,13,91522.5,91776.0,87168,92768,1374.2,trt_ampere_h16816gemm_128x128_ldg8_stages_32x5_nn_v1
+0.1,1097536,13,84425.8,72288.0,70976,105728,16610.9,"void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAMESPACE::VectorWrite2DTensorView<(unsigned char)0, (unsigned char)1, (bool)0, (unsigned int)4, float, float, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::VectorRead2DTensorView<(unsigned char)1, (unsigned char)0, (bool)0, (unsigned int)4, float, __half, CUTENSOR_NAMESPACE::GeneralUnarySmall<float>>, CUTENSOR_NAMESPACE::ThreadLevelElementwise<CUTENSOR_NAMESPACE::ElementwiseConfig2DSpecificCase<CUTENSOR_NAMESPACE::GeneralUnarySmall<float>, CUTENSOR_NAMESPACE::GeneralBinary<float>, (int)2, (int)32, (int)32, (int)128, (signed char)4, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)281479271743489, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)844437815230467, (CUTENSOR_NAMESPACE::cutensorSafetyOperator)844437815230467, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0>, float>, CUTENSOR_NAMESPACE::ElementwiseRuntimePLC3<__half, float, float, float>::Params>(T4)"
+0.1,953792,172,5545.3,4448.0,3104,10528,2345.2,__myl_ReshTranReshMove_0xb79abd3192e32078b59e7b5576f631b3_com
+0.1,695680,86,8089.3,8032.0,7840,8608,198.4,sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x16_aligna4_alignc4_execute_kernel_trt
+0.1,669664,172,3893.4,3744.0,3200,4640,316.9,__myl_AddCastMeanSubMulMean_0xb411f12c1b0da0752992e1c08b0fb2ad_com_vec
+0.1,621472,172,3613.2,3616.0,2912,3840,102.0,__myl_Move_0x2d385992249a3e2a3d7fc89710eaa464
+0.0,512480,86,5959.1,6016.0,5568,6368,196.3,__myl_ReshReshTranReshAddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x215137509e3d12ad14071625b2603cd1_com_vec
+0.0,486528,86,5657.3,5712.0,2368,6368,467.2,__myl_Conc_0x75ca261425ab9a06635b6604a0b987e3_com
+0.0,465920,86,5417.7,5440.0,4832,5632,119.7,__myl_TranReshCastAddCastMeanSubMulMean_0xa3a955a3b4e6fdfaf1b611634e2fb381_com_vec
+0.0,428256,86,4979.7,4960.0,4512,5600,160.4,__myl_AddCastMeanSubMulMeanAddSqrtDivMulCastMulAdd_0x4c4f35e24980d0075ad9ef0f0a83ab02_com_vec
+0.0,427520,86,4971.2,4960.0,4608,5312,119.6,__myl_CastReshReshTran_0xd9f105f8460b8082c83c14865cb4ab51_com
+0.0,421888,86,4905.7,4928.0,4224,5664,318.3,__myl_ReshTranReshMove_0x6c216f258eb3b9fe402626ae7f246e6a_com
+0.0,412896,86,4801.1,4720.0,4384,5888,310.2,__myl_CastEqlReshCastEqlReshCastEqlReshCastEqlReshCastMulMulMulMulSlicSlicMulMulAddMulCosReshSinEtc_0x19c2b4e53c66cf85bc8ec2c0426c0e3c_com
+0.0,381856,86,4440.2,4448.0,4000,4928,161.2,__myl_AddSqrtDivMulCastMulAddReshTranReshAddReshReshTran_0x48c1361f61ec19d90ff16211f1d2d49a_com
+0.0,375200,86,4362.8,4320.0,4000,4992,185.3,__myl_AddSqrtDivMulCastMulAddReshTranReshAddReshReshTranCastCast_0xad1f1fa4d953604d73de2937cbedd857_com
+0.0,375200,86,4362.8,4320.0,3968,4800,149.1,__myl_ReshReshTranReshAddCastMeanSubMulMean_0x5fea656f382fc9a71d5c364c1b120e7f_com_vec
+0.0,374208,86,4351.3,4352.0,3776,4800,143.0,_gemm_mha_v2_0x6a5eafc7acc24f3ca7ed25c3aaec6457
+0.0,368160,86,4280.9,4288.0,4096,4416,61.6,__myl_AddSqrtDivMulCastMulAddSlicSlicSlicSlicSlicSlic_0xaf36f285882676c23e299aa759f56430_com
+0.0,358880,86,4173.0,4304.0,3584,5184,342.4,__myl_CastAddSlicMove_0x92ad6f3be0b5ee658bedbd114cd6e3dc_com
+0.0,346944,86,4034.2,4080.0,3648,4608,287.0,_gemm_mha_v2_0xc0aedb13376959d1b390e52be22c85f0
+0.0,332160,86,3862.3,3680.0,3424,4672,320.9,__myl_AddSqrtDivMulCastMulAddAddReshReshTran_0xd70d4f29266a00d5033d82f40c9ba10c_com
+0.0,330688,86,3845.2,3776.0,3456,4416,194.8,__myl_AddSqrtDivMulCastMulAddReshTranReshAdd_0x80fd8e549a0431ecfaea8d31e43802e2_com
+0.0,322880,86,3754.4,3776.0,3488,4800,199.7,__myl_ReplReshReplReshReplReshIotaCastReshSlicReplReshConcCastSlicReplReshConcCast_0x4610ef101ddc9f79f54c421b2a088cf1_com
+0.0,319200,86,3711.6,3680.0,3648,4096,74.0,__myl_Topk_0x6217bd92737464b244a7abfa9778e5db_com
+0.0,303904,86,3533.8,3488.0,3232,4128,257.0,__myl_TranReshAddCastMeanSubMulMean_0x32d0bcc4ccf711ae8dbd9dd45c582a21_com_vec
+0.0,290560,86,3378.6,3360.0,3168,3904,147.7,__myl_ReshMulSlicReplReshScat_0xe3c88276b157dcfd66e9ac8c72d9e5ca_com
+0.0,266400,86,3097.7,3136.0,2496,3648,183.1,__myl_ReshTranReshMove_0x2699dd569d1e702b711c5a16923d3deb_com
+0.0,245664,86,2856.6,2816.0,2752,3360,122.4,__myl_SlicReshMulSlicReplReshScat_0x47ccf9dede1ca71d5ff9757a7530bd8e_com
+0.0,228320,86,2654.9,2640.0,2432,3136,164.5,__myl_Move_0x63b7f8d7a8a2d0009dbaa8dd5b599c36_com
+0.0,220096,86,2559.3,2528.0,2464,2976,115.8,__myl_Slic_0x3fa2670bee76a5c9e2c21938f7fbfcde_com
+0.0,188384,86,2190.5,2208.0,1984,2720,165.1,__myl_MulAdd_0x4e647c4104e227f13637789deb1b9c85_com
+0.0,180640,4,45160.0,45776.0,22528,66560,24695.2,"void xmma_trt::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_3<xmma_trt::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(T1, int)"
+0.0,23136,4,5784.0,5808.0,5120,6400,523.5,void xmma_trt::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_1<xmma_trt::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(T1)
+0.0,19232,4,4808.0,5056.0,2912,6208,1666.5,void xmma_trt::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_0<xmma_trt::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(T1)
+0.0,15104,4,3776.0,3600.0,3008,4896,799.8,"void xmma_trt::implicit_gemm::strided_dgrad_indexed::kernel_helper_stage_2<xmma_trt::implicit_gemm::strided_dgrad_indexed::Params_pre_hopper>(T1, int)"

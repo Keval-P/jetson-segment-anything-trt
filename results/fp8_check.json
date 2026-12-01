@@ -1,0 +1,4 @@
+{"model": "efficientsam-ti", "engine": "encoder", "command": "trtexec --onnx=engines/efficientsam-ti/encoder.onnx --fp16 --fp8 --profilingVerbosity=detailed --exportLayerInfo",
+ "build": "PASSED", "engine_mb": 18.4, "fp16_engine_mb": 18,
+ "layer_output_types": {"Half": 94, "Float": 1, "FP8": 0},
+ "conclusion": "the FP8 flag is accepted but no layer runs in FP8: Orin (sm_87, Ampere) has no FP8 tensor cores, so TensorRT picks FP16 kernels"}

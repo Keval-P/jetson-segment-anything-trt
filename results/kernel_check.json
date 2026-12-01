@@ -1,0 +1,18 @@
+{
+ "sam2.1-tiny": {
+  "pre_max_abs_diff": 2.384185791015625e-07,
+  "upsample_mode": "bilinear",
+  "masks": 62,
+  "pixels": 16816816,
+  "pixels_different": 0,
+  "min_equal_share": 1.0
+ },
+ "efficientsam-ti": {
+  "pre_max_abs_diff": 2.384185791015625e-07,
+  "upsample_mode": "bicubic",
+  "masks": 62,
+  "pixels": 16816816,
+  "pixels_different": 0,
+  "min_equal_share": 1.0
+ }
+}

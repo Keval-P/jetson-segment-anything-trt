@@ -1,0 +1,12 @@
+models/
+engines/
+third_party/
+logs/
+venv*/
+__pycache__/
+*.onnx
+*.engine
+*.plan
+*.pt
+*.pth
+*.so

@@ -1,0 +1,20 @@
+{"model": "sam2.1-tiny", "engine": "encoder_fp16", "build_s": 186.5, "mb": 55, "build_s_source": "trtexec log"}
+{"model": "sam2.1-tiny", "engine": "decoder_fp16", "build_s": 79.6, "mb": 12, "build_s_source": "trtexec log"}
+{"model": "sam2.1-tiny", "engine": "decoder_fp32", "build_s": 27.2, "mb": 22, "build_s_source": "trtexec log"}
+{"model": "sam2.1-tiny", "engine": "encoder_int8", "build_s": 457, "mb": 57, "note": "TensorRT entropy calibration, 32 images, build includes calibration"}
+{"model": "sam2.1-tiny", "engine": "encoder_int8qdq", "build_s": 250, "mb": 34, "note": "ModelOpt INT8 Q/DQ (Linear + Conv), max calibration, 32 images"}
+{"model": "sam2.1-small", "engine": "encoder_fp16", "build_s": 188.9, "mb": 69, "build_s_source": "trtexec log"}
+{"model": "sam2.1-small", "engine": "decoder_fp16", "build_s": 78.0, "mb": 12, "build_s_source": "trtexec log"}
+{"model": "sam2.1-small", "engine": "encoder_int8qdq", "build_s": 230, "mb": 43, "note": "ModelOpt INT8 Q/DQ (Linear + Conv), max calibration, 32 images"}
+{"model": "sam2.1-small", "engine": "decoder_fp32", "build_s": 28.0, "mb": 22, "build_s_source": "trtexec log"}
+{"model": "sam2.1-small", "engine": "encoder_int8", "build_s": 520, "mb": 72, "note": "TensorRT entropy calibration, 32 images, build includes calibration"}
+{"model": "efficientsam-ti", "engine": "encoder_int8qdq", "build_s": 96, "mb": 12, "note": "ModelOpt INT8 Q/DQ (Linear + Conv), max calibration, 32 images"}
+{"model": "efficientsam-s", "engine": "encoder_int8qdq", "build_s": 105, "mb": 28, "note": "ModelOpt INT8 Q/DQ (Linear + Conv), max calibration, 32 images"}
+{"model": "efficientsam-ti", "engine": "encoder_fp16", "build_s": 68.9979, "build_s_source": "trtexec log", "mb": 18}
+{"model": "efficientsam-ti", "engine": "decoder_fp16", "build_s": 123.199, "build_s_source": "trtexec log", "mb": 13}
+{"model": "efficientsam-ti", "engine": "decoder_fp32", "build_s": 22.977, "build_s_source": "trtexec log", "mb": 21}
+{"model": "efficientsam-ti", "engine": "encoder_int8", "build_s": 362, "mb": 18, "note": "TensorRT entropy calibration, 32 images, build includes calibration"}
+{"model": "efficientsam-s", "engine": "encoder_fp16", "build_s": 75.1753, "build_s_source": "trtexec log", "mb": 49}
+{"model": "efficientsam-s", "engine": "decoder_fp16", "build_s": 99.927, "build_s_source": "trtexec log", "mb": 13}
+{"model": "efficientsam-s", "engine": "decoder_fp32", "build_s": 22.958, "build_s_source": "trtexec log", "mb": 21}
+{"model": "efficientsam-s", "engine": "encoder_int8", "build_s": 550, "mb": 50, "note": "TensorRT entropy calibration, 32 images, build includes calibration"}

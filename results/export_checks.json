@@ -1,0 +1,42 @@
+{
+ "sam2.1-tiny": {
+  "encoder_max_abs_diff": [
+   1.6391277313232422e-05,
+   7.748603820800781e-07,
+   2.682209014892578e-06
+  ],
+  "decoder_mask_max_abs_diff": 2.002716064453125e-05,
+  "decoder_mask_sign_agree_pct": 100.0,
+  "encoder_onnx_mb": 109.3,
+  "decoder_onnx_mb": 20.6
+ },
+ "sam2.1-small": {
+  "encoder_max_abs_diff": [
+   3.170967102050781e-05,
+   1.3709068298339844e-06,
+   2.562999725341797e-06
+  ],
+  "decoder_mask_max_abs_diff": 8.7738037109375e-05,
+  "decoder_mask_sign_agree_pct": 100.0,
+  "encoder_onnx_mb": 137.9,
+  "decoder_onnx_mb": 20.6
+ },
+ "efficientsam-ti": {
+  "encoder_max_abs_diff": [
+   6.407499313354492e-07
+  ],
+  "decoder_mask_max_abs_diff": 0.0037841796875,
+  "decoder_mask_sign_agree_pct": 100.0,
+  "encoder_onnx_mb": 27.8,
+  "decoder_onnx_mb": 20.6
+ },
+ "efficientsam-s": {
+  "encoder_max_abs_diff": [
+   7.450580596923828e-07
+  ],
+  "decoder_mask_max_abs_diff": 0.000370025634765625,
+  "decoder_mask_sign_agree_pct": 100.0,
+  "encoder_onnx_mb": 95.5,
+  "decoder_onnx_mb": 20.6
+ }
+}

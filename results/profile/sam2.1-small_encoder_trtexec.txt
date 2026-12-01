@@ -1,0 +1,105 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v101602] [b10] # trtexec --loadEngine=engines/sam2.1-small/encoder_fp16.engine --iterations=20 --warmUp=500 --exportProfile=results/profile/sam2.1-small_encoder_layers.json --separateProfileRun
+[12/01/2026-19:29:39] [I] TF32 is enabled by default. Add --noTF32 flag to further improve accuracy with some performance cost.
+[12/01/2026-19:29:39] [I] === Model Options ===
+[12/01/2026-19:29:39] [I] Format: *
+[12/01/2026-19:29:39] [I] Model: 
+[12/01/2026-19:29:39] [I] Output:
+[12/01/2026-19:29:39] [I] 
+[12/01/2026-19:29:39] [I] === System Options ===
+[12/01/2026-19:29:39] [I] Device: 0
+[12/01/2026-19:29:39] [I] DLACore: 
+[12/01/2026-19:29:39] [I] Loaded static plugins:
+[12/01/2026-19:29:39] [I] setPluginsToSerialize:
+[12/01/2026-19:29:39] [I] dynamicPlugins:
+[12/01/2026-19:29:39] [I] ignoreParsedPluginLibs: 0
+[12/01/2026-19:29:39] [I] 
+[12/01/2026-19:29:39] [I] === Inference Options ===
+[12/01/2026-19:29:39] [I] Batch: Explicit
+[12/01/2026-19:29:39] [I] Input inference shapes: model
+[12/01/2026-19:29:39] [I] Iterations: 20
+[12/01/2026-19:29:39] [I] Duration: 3s (+ 500ms warm up)
+[12/01/2026-19:29:39] [I] Sleep time: 0ms
+[12/01/2026-19:29:39] [I] Idle time: 0ms
+[12/01/2026-19:29:39] [I] Inference Streams: 1
+[12/01/2026-19:29:39] [I] ExposeDMA: Disabled
+[12/01/2026-19:29:39] [I] Data transfers: Enabled
+[12/01/2026-19:29:39] [I] Spin-wait: Disabled
+[12/01/2026-19:29:39] [I] Multithreading: Disabled
+[12/01/2026-19:29:39] [I] CUDA Graph: Disabled
+[12/01/2026-19:29:39] [I] Separate profiling: Enabled
+[12/01/2026-19:29:39] [I] Time Deserialize: Disabled
+[12/01/2026-19:29:39] [I] Time Refit: Disabled
+[12/01/2026-19:29:39] [I] NVTX verbosity: 0
+[12/01/2026-19:29:39] [I] Persistent Cache Ratio: 0
+[12/01/2026-19:29:39] [I] Optimization Profile Index: 0
+[12/01/2026-19:29:39] [I] Weight Streaming Budget: 100.000000%
+[12/01/2026-19:29:39] [I] Inputs:
+[12/01/2026-19:29:39] [I] Debug Tensor Save Destinations:
+[12/01/2026-19:29:39] [I] Dump All Debug Tensor in Formats: 
+[12/01/2026-19:29:39] [I] === Reporting Options ===
+[12/01/2026-19:29:39] [I] Verbose: Disabled
+[12/01/2026-19:29:39] [I] Averages: 10 inferences
+[12/01/2026-19:29:39] [I] Percentiles: 90,95,99
+[12/01/2026-19:29:39] [I] Dump refittable layers:Disabled
+[12/01/2026-19:29:39] [I] Dump output: Disabled
+[12/01/2026-19:29:39] [I] Profile: Disabled
+[12/01/2026-19:29:39] [I] Export timing to JSON file: 
+[12/01/2026-19:29:39] [I] Export output to JSON file: 
+[12/01/2026-19:29:39] [I] Export profile to JSON file: results/profile/sam2.1-small_encoder_layers.json
+[12/01/2026-19:29:39] [I] 
+[12/01/2026-19:29:39] [I] === Device Information ===
+[12/01/2026-19:29:39] [I] Available Devices: 
+[12/01/2026-19:29:39] [I]   Device 0: "Orin" UUID: GPU-b6bde95e-bb43-576d-b383-5daff7ac6e58
+[12/01/2026-19:29:39] [I] Selected Device: Orin
+[12/01/2026-19:29:39] [I] Selected Device ID: 0
+[12/01/2026-19:29:39] [I] Selected Device UUID: GPU-b6bde95e-bb43-576d-b383-5daff7ac6e58
+[12/01/2026-19:29:39] [I] Compute Capability: 8.7
+[12/01/2026-19:29:39] [I] SMs: 8
+[12/01/2026-19:29:39] [I] Device Global Memory: 7546 MiB
+[12/01/2026-19:29:39] [I] Shared Memory per SM: 164 KiB
+[12/01/2026-19:29:39] [I] Memory Bus Width: 128 bits (ECC disabled)
+[12/01/2026-19:29:39] [I] Application Compute Clock Rate: 1.02 GHz
+[12/01/2026-19:29:39] [I] Application Memory Clock Rate: 1.02 GHz
+[12/01/2026-19:29:39] [I] 
+[12/01/2026-19:29:39] [I] Note: The application clock rates do not reflect the actual clock rates that the GPU is currently running at.
+[12/01/2026-19:29:39] [I] 
+[12/01/2026-19:29:39] [I] TensorRT version: 10.16.2
+[12/01/2026-19:29:39] [I] Loading standard plugins
+[12/01/2026-19:29:39] [I] [TRT] Loaded engine size: 68 MiB
+[12/01/2026-19:29:39] [I] Engine deserialized in 0.0634976 sec.
+[12/01/2026-19:29:39] [I] [TRT] [MS] Running engine with multi stream info
+[12/01/2026-19:29:39] [I] [TRT] [MS] Number of aux streams is 4
+[12/01/2026-19:29:39] [I] [TRT] [MS] Number of total worker streams is 5
+[12/01/2026-19:29:39] [I] [TRT] [MS] The main stream provided by execute/enqueue calls is the first worker stream
+[12/01/2026-19:29:39] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +315, now: CPU 0, GPU 380 (MiB)
+[12/01/2026-19:29:39] [I] Setting persistentCacheLimit to 0 bytes.
+[12/01/2026-19:29:39] [I] Created execution context with device memory size: 314.972 MiB
+[12/01/2026-19:29:39] [I] Using random values for input image
+[12/01/2026-19:29:39] [I] Input binding for image with dimensions 1x3x1024x1024 and type fp32 is created.
+[12/01/2026-19:29:39] [I] Output binding for image_embed with dimensions 1x256x64x64 and type fp32 is created.
+[12/01/2026-19:29:39] [I] Output binding for feat_s0 with dimensions 1x32x256x256 and type fp32 is created.
+[12/01/2026-19:29:39] [I] Output binding for feat_s1 with dimensions 1x64x128x128 and type fp32 is created.
+[12/01/2026-19:29:39] [I] Starting inference
+[12/01/2026-19:29:43] [I] Warmup completed 6 queries over 500 ms
+[12/01/2026-19:29:43] [I] Timing trace has 41 queries over 3.25059 s
+[12/01/2026-19:29:43] [I] 
+[12/01/2026-19:29:43] [I] === Trace details ===
+[12/01/2026-19:29:43] [I] Trace averages of 10 runs:
+[12/01/2026-19:29:43] [I] Average on 10 runs - GPU latency: 77.2435 ms - Host latency: 78.8412 ms (enqueue 1.82111 ms)
+[12/01/2026-19:29:43] [I] Average on 10 runs - GPU latency: 77.6728 ms - Host latency: 79.2706 ms (enqueue 1.77267 ms)
+[12/01/2026-19:29:43] [I] Average on 10 runs - GPU latency: 77.0952 ms - Host latency: 78.6928 ms (enqueue 1.84369 ms)
+[12/01/2026-19:29:43] [I] Average on 10 runs - GPU latency: 77.7118 ms - Host latency: 79.3097 ms (enqueue 1.80173 ms)
+[12/01/2026-19:29:43] [I] 
+[12/01/2026-19:29:43] [I] === Performance summary ===
+[12/01/2026-19:29:43] [I] Throughput: 12.6131 qps
+[12/01/2026-19:29:43] [I] Latency: min = 76.9904 ms, max = 80.3638 ms, mean = 78.9888 ms, median = 79.0208 ms, percentile(90%) = 80.1318 ms, percentile(95%) = 80.3192 ms, percentile(99%) = 80.3638 ms
+[12/01/2026-19:29:43] [I] Enqueue Time: min = 1.68286 ms, max = 2.25537 ms, mean = 1.80863 ms, median = 1.74878 ms, percentile(90%) = 2.17456 ms, percentile(95%) = 2.18628 ms, percentile(99%) = 2.25537 ms
+[12/01/2026-19:29:43] [I] H2D Latency: min = 0.684082 ms, max = 0.69873 ms, mean = 0.688368 ms, median = 0.687195 ms, percentile(90%) = 0.694824 ms, percentile(95%) = 0.696228 ms, percentile(99%) = 0.69873 ms
+[12/01/2026-19:29:43] [I] GPU Compute Time: min = 75.391 ms, max = 78.7703 ms, mean = 77.3987 ms, median = 77.4207 ms, percentile(90%) = 78.5347 ms, percentile(95%) = 78.7231 ms, percentile(99%) = 78.7703 ms
+[12/01/2026-19:29:43] [I] D2H Latency: min = 0.599854 ms, max = 0.912109 ms, mean = 0.901753 ms, median = 0.909241 ms, percentile(90%) = 0.911133 ms, percentile(95%) = 0.911499 ms, percentile(99%) = 0.912109 ms
+[12/01/2026-19:29:43] [I] Total Host Walltime: 3.25059 s
+[12/01/2026-19:29:43] [I] Total GPU Compute Time: 3.17334 s
+[12/01/2026-19:29:43] [I] Explanations of the performance metrics are printed in the verbose logs.
+[12/01/2026-19:29:43] [I] 
+[12/01/2026-19:29:46] [W] The engine uses 4 auxiliary streams, so the "Total" latency may not be accurate because some layers may have run in parallel!
+&&&& PASSED TensorRT.trtexec [TensorRT v101602] [b10] # trtexec --loadEngine=engines/sam2.1-small/encoder_fp16.engine --iterations=20 --warmUp=500 --exportProfile=results/profile/sam2.1-small_encoder_layers.json --separateProfileRun

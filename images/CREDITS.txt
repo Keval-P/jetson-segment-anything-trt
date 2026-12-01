@@ -1,0 +1,7 @@
+Source photos (COCO val2017, from Flickr):
+sam2.1-small_228144.jpg: COCO 000000228144.jpg, Attribution License, http://farm4.staticflickr.com/3800/9678757658_774e298ba2_z.jpg
+sam2.1-small_563349.jpg: COCO 000000563349.jpg, Attribution License, http://farm6.staticflickr.com/5171/5588983985_fcf49f0d7b_z.jpg
+sam2.1-small_111207.jpg: COCO 000000111207.jpg, Attribution License, http://farm5.staticflickr.com/4143/4786676935_209abc2a42_z.jpg
+efficientsam-s_228144.jpg: COCO 000000228144.jpg, Attribution License, http://farm4.staticflickr.com/3800/9678757658_774e298ba2_z.jpg
+efficientsam-s_563349.jpg: COCO 000000563349.jpg, Attribution License, http://farm6.staticflickr.com/5171/5588983985_fcf49f0d7b_z.jpg
+efficientsam-s_111207.jpg: COCO 000000111207.jpg, Attribution License, http://farm5.staticflickr.com/4143/4786676935_209abc2a42_z.jpg
