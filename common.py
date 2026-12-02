@@ -19,11 +19,11 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 MODELS_DIR = Path(os.environ.get("SAM_MODELS", ROOT / "models"))
 ENGINES = Path(os.environ.get("SAM_ENGINES", ROOT / "engines"))
-THIRD = ROOT / "third_party"
-RESULTS = ROOT / "results"
+THIRD = Path(os.environ.get("SAM_THIRD", ROOT / "third_party"))
+RESULTS = Path(os.environ.get("SAM_RESULTS", ROOT / "results"))
 DATA = ROOT / "data"
-COCO = DATA / "coco"
-REFS = ROOT / "refs"          # FP32 PyTorch masks of step 1, the reference for "IoU vs FP32"
+COCO = Path(os.environ.get("SAM_COCO", DATA / "coco"))
+REFS = Path(os.environ.get("SAM_REFS", ROOT / "refs"))         # FP32 PyTorch masks of step 1, the reference for "IoU vs FP32"
 
 REPEATS = int(os.environ.get("REPEATS", 3))
 WARMUP_IMAGES = 3
@@ -109,6 +109,29 @@ def pack_prompt(family, prompt, h, w):
     return np.asarray(coords, np.float32), np.asarray(labels, np.float32)
 
 
+def next_click(pred, gt):
+    """Next simulated click (interactive protocol of steps 5-7): the point farthest from the border of the largest
+    error region, positive if it is missed object, negative if it is false foreground; None for a perfect mask."""
+    import cv2
+    fn = np.logical_and(gt, ~pred)
+    fp = np.logical_and(pred, ~gt)
+    best = None
+    for err, label in ((fn, 1), (fp, 0)):
+        n, lab, st, _ = cv2.connectedComponentsWithStats(err.astype(np.uint8), connectivity=8)
+        if n <= 1:
+            continue
+        k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+        area = st[k, cv2.CC_STAT_AREA]
+        if best is None or area > best[0]:
+            best = (area, lab == k, label)
+    if best is None:
+        return None
+    region = np.pad(best[1].astype(np.uint8), 1)
+    dt = cv2.distanceTransform(region, cv2.DIST_L2, 5)[1:-1, 1:-1]
+    y, x = np.unravel_index(int(np.argmax(dt)), dt.shape)
+    return (int(x), int(y), best[2])
+
+
 def iou(a, b):
     inter = np.logical_and(a, b).sum()
     union = np.logical_or(a, b).sum()
@@ -182,7 +205,13 @@ def file_mb(path):
     return p.stat().st_size / 1e6
 
 
-class Tegra:
+def Tegra(interval_ms=100):
+    """System monitor for the timed runs: tegrastats on a Jetson, nvidia-smi on a discrete GPU (same interface)."""
+    import shutil
+    return TegraStats(interval_ms) if shutil.which("tegrastats") else NvSmi(interval_ms)
+
+
+class TegraStats:
     """Runs tegrastats in the background. RAM is system memory in use (CPU and GPU share it on Jetson).
     Same helper as ../04-llm-speed-ladder/common.py."""
     RE_RAM = re.compile(r"RAM (\d+)/(\d+)MB")
@@ -250,3 +279,69 @@ class Tegra:
         peak = self.peak_ram_mb()
         return {"peak_ram_used_mb": peak, "idle_ram_used_mb": round(self.baseline_ram),
                 "peak_ram_delta_mb": round(peak - self.baseline_ram) if peak else None}
+
+
+class NvSmi:
+    """The discrete-GPU counterpart of TegraStats: GPU load, board power and memory from nvidia-smi every 100 ms.
+    RAM is host memory in use (/proc/meminfo); GPU memory is the device memory in use by this process (sampled
+    from `nvidia-smi --query-compute-apps` every 0.5 s), which on a discrete GPU is the number to compare."""
+
+    def __init__(self, interval_ms=100):
+        self.samples = []   # (t, ram_mb, gpu_pct, power_mw, gpu_mem_used_mb)
+        self.proc_mem = []  # (t, this process's device memory in MB)
+        self.baseline_ram = ram_used_mb()
+        self.pid = os.getpid()
+        self.proc = subprocess.Popen(
+            ["nvidia-smi", "--query-gpu=utilization.gpu,power.draw,memory.used", "--format=csv,noheader,nounits",
+             f"-lms={interval_ms}"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        self._stop = False
+        self.th = threading.Thread(target=self._read, daemon=True)
+        self.th.start()
+        self.th2 = threading.Thread(target=self._poll_proc, daemon=True)
+        self.th2.start()
+
+    def _read(self):
+        for line in self.proc.stdout:
+            try:
+                u, pw, mem = [x.strip() for x in line.split(",")]
+                self.samples.append((time.time(), ram_used_mb(), int(u), float(pw) * 1000, float(mem)))
+            except ValueError:
+                continue
+
+    def _poll_proc(self):
+        while not self._stop:
+            try:
+                out = subprocess.run(["nvidia-smi", "--query-compute-apps=pid,used_memory",
+                                      "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=5).stdout
+                for line in out.splitlines():
+                    pid, mb = [x.strip() for x in line.split(",")]
+                    if int(pid) == self.pid:
+                        self.proc_mem.append((time.time(), float(mb)))
+            except Exception:
+                pass
+            time.sleep(0.5)
+
+    def window_t(self, t0, t1):
+        s = [x for x in self.samples if t0 <= x[0] <= t1]
+        if not s:
+            return {}
+        return {"gpu_util_pct": round(statistics.mean(x[2] for x in s), 1),
+                "power_in_w": round(statistics.mean(x[3] for x in s) / 1000, 2), "n_samples": len(s)}
+
+    def peak_ram_mb(self):
+        return max(x[1] for x in self.samples) if self.samples else None
+
+    def close(self):
+        self._stop = True
+        self.proc.terminate()
+        try:
+            self.proc.wait(2)
+        except subprocess.TimeoutExpired:
+            self.proc.kill()
+
+    def summary(self):
+        peak = self.peak_ram_mb()
+        return {"peak_ram_used_mb": round(peak) if peak else None, "idle_ram_used_mb": round(self.baseline_ram),
+                "peak_ram_delta_mb": round(peak - self.baseline_ram) if peak else None,
+                "gpu_mem_proc_peak_mb": max((m for _, m in self.proc_mem), default=None),
+                "gpu": "discrete (nvidia-smi)"}

@@ -1,0 +1,4 @@
+{"model": "efficientsam-ti", "engine": "encoder_fp16", "build_s": 26.8, "build_s_source": "TensorRT Python API", "mb": 18.1, "trt": "10.16.1.11"}
+{"model": "efficientsam-ti", "engine": "decoder_fp16", "build_s": 39.3, "build_s_source": "TensorRT Python API", "mb": 12.6, "trt": "10.16.1.11"}
+{"model": "efficientsam-s", "engine": "encoder_fp16", "build_s": 30.2, "build_s_source": "TensorRT Python API", "mb": 52.0, "trt": "10.16.1.11"}
+{"model": "efficientsam-s", "engine": "decoder_fp16", "build_s": 37.6, "build_s_source": "TensorRT Python API", "mb": 12.6, "trt": "10.16.1.11"}

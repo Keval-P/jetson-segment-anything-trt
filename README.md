@@ -4,8 +4,9 @@ Promptable segmentation (click a point or draw a box, get the object's mask) wit
 tiny and small and EfficientSAM ViT-Ti and ViT-S, on a Jetson Orin Nano 8 GB. The same images and the same prompts
 go through six steps, each one closer to the hardware: PyTorch, ONNX Runtime, native TensorRT (FP16 and INT8),
 TensorRT with hand-written CUDA pre/post-processing and no PyTorch at all, an interactive loop that encodes each
-image once and only reruns the decoder per click, and finally CUDA graphs and batched prompts for the decoder.
-Every step is measured the same way: encoder and decoder latency, end-to-end latency, memory, GPU load, power,
+image once and only reruns the decoder per click, CUDA graphs and batched prompts for the decoder, and finally
+(EfficientSAM only) a pure CUDA engine: the whole network in hand-written kernels, with no TensorRT, PyTorch or
+ONNX Runtime at inference, measured against the other runtimes on the same GPU. Every step is measured the same way: encoder and decoder latency, end-to-end latency, memory, GPU load, power,
 and mask quality against both the COCO ground truth and the FP32 PyTorch masks.
 
 ## Improvements
@@ -21,9 +22,18 @@ and mask quality against both the COCO ground truth and the FP32 PyTorch masks.
 | Pre-processing (resize + normalise to 1024×1024) | 1.91 ms (PyTorch on the GPU) | 0.48 ms (one CUDA kernel, zero-copy input) | **4.0×** |
 | Decoder throughput, EfficientSAM-Ti | 237 prompts/s (B=1) | 351 prompts/s (B=16, CUDA graph) | **1.48×** |
 | Process memory (RSS), SAM 2.1 small | 2,637 MB | 1,865 MB (no PyTorch in the process) | **−29 %** |
+| EfficientSAM-Ti, end to end, pure CUDA engine (step 7), Jetson | 430.1 ms | 41.4 ms (TensorRT FP16 + CUDA kernels: 31.7) | **10.4×** |
+| EfficientSAM-Ti, process memory (RSS), Jetson | 2,067 MB | 399 MB (pure CUDA engine) | **−81 %** |
+| EfficientSAM-Ti, end to end, RTX 3050 PC | 174.1 ms | 18.3 ms (pure CUDA, FP16-accumulate attention; TensorRT FP16 + CUDA kernels: 15.8) | **9.5×** |
+| EfficientSAM-S, end to end, RTX 3050 PC | 354.3 ms | 41.8 ms (pure CUDA, FP16-accumulate attention; TensorRT FP16 + CUDA kernels: 30.4) | **8.5×** |
+| EfficientSAM-Ti, decoder for one prompt, RTX 3050 PC | 6.57 ms | 1.58 ms (pure CUDA; TensorRT FP16: 1.78) | **4.2×** |
+| EfficientSAM-Ti, GPU memory of the process, RTX 3050 PC | 612 MB | 222 MB (pure CUDA; TensorRT FP16 + CUDA kernels: 562) | **−64 %** |
 
-Every fast configuration in this table keeps the masks: mIoU against the FP32 PyTorch masks is 99.0–99.8 %, and
-against the COCO ground truth it is within 0.15 points of FP32 for box prompts.
+Every fast configuration in this table keeps the masks: mIoU against the FP32 PyTorch masks is 99.0–99.8 % for
+TensorRT and 99.8–99.96 % for the pure CUDA engine, and against the COCO ground truth it is within 0.15 points of
+FP32 for box prompts. The TensorRT FP16 engines are faster than the pure CUDA engine on both GPUs (their encoder
+is 1.2–1.7× faster); the pure CUDA engine has the fastest decoder on the PC, the masks closest to FP32 and the
+smallest process.
 
 Measured on a Jetson Orin Nano Super 8 GB developer kit, JetPack 7.2.1 (L4T R39.2.1, CUDA 13.2), power mode
 MAXN_SUPER. Each timed configuration ran 3 times; the tables show the median. All raw numbers are in
@@ -35,6 +45,12 @@ GPU lock) are in `results/dropped_rows.jsonl` with the reason.
 measurements. All heavy GPU work in both projects took a file lock (`flock ~/.gpu.lock`), so no two benchmarks
 or engine builds ever overlapped, but the system-wide memory numbers move with whatever the other job was doing.
 See the note under the main table.
+
+The pure CUDA engine was also built and measured on an x86 PC with an RTX 3050 6 GB (Ampere, sm_86, CUDA 12.8
+compiler, driver 580), next to PyTorch 2.11, ONNX Runtime 1.23.2 and TensorRT 10.16.1 runs of steps 1–6 on the
+same GPU with the same scripts. Those raw numbers are in `results/pc_rtx3050/results.jsonl`, and
+`tools/report_pc.py` turns them into `results/pc_rtx3050/tables.md`. On the PC, power and GPU memory come from
+`nvidia-smi` instead of `tegrastats`.
 
 <p>
 <img src="images/sam2.1-small_228144.jpg" width="49%"> <img src="images/efficientsam-s_228144.jpg" width="49%">
@@ -54,6 +70,7 @@ each image the box prompts are on the left half and the one-click prompts (white
 | 4 | Step 3 plus custom CUDA kernels for pre-processing, mask upscale + threshold + area/bbox, and connected components; CuPy buffers, no PyTorch in the process | `s4_cuda_kernels.py`, `gpu_pipeline.py`, `cuda/kernels.cu` |
 | 5 | Interactive clicking: the encoder runs once per image, the embedding stays on the GPU, each click is decoder + post only | `s5_interactive.py` |
 | 6 | Step 5 with each click replayed as a CUDA graph; and batches of 1–16 prompts per decoder call, with and without graphs | `s5_interactive.py --graph`, `s6_batch.py` |
+| 7 | EfficientSAM only: the pure CUDA engine, a C++/CUDA library with hand-written kernels for pre-processing, encoder, prompt encoder, decoder and post-processing; no TensorRT, cuDNN, PyTorch or ONNX Runtime | `s7_pure_cuda.py`, `pure_cuda/` |
 
 The models:
 
@@ -235,6 +252,123 @@ Several one-click prompts on the same cached embedding in one decoder call, plus
   candidates score almost the same, FP16 rounding that differs between a batch-1 and a batch-16 kernel can flip
   the choice. The masks themselves are both valid answers for that click.
 
+## Pure CUDA engine (step 7)
+
+`pure_cuda/` runs EfficientSAM (ViT-Ti and ViT-S) from a uint8 image to a thresholded full-size mask with only
+hand-written kernels: pre-processing straight into patch vectors, the 12-block ViT encoder (LayerNorm, tensor-core
+GEMMs with fused epilogues, flash attention over the 4,096 tokens), the neck convolutions, the prompt encoder, the
+two-way transformer decoder, the transposed-conv upscaling, the mask heads and the bicubic mask upscale. The
+library links only the static CUDA runtime; Python (numpy + ctypes) is just the benchmark driver, and
+`pure_cuda/build/sam_bench` runs the same chain from C++. The encoder and the decoder are each one CUDA graph over
+preallocated buffers: one graph serves every image size and every prompt, because the sizes and the chosen mask
+index live in device memory. How each kernel works is in `pure_cuda/README.md`.
+
+Two choices are measured as ablations: **cuBLAS** in place of the engine's own GEMM (the same epilogues as a
+separate kernel), and **FP16 accumulation inside the flash attention** (`--fa-f16acc`). The default engine
+accumulates every matrix product in FP32.
+
+### On the PC (RTX 3050 6 GB), against the other runtimes on the same GPU
+
+Same 50 images and 298 prompts as everywhere else, median of 3 runs. GPU memory is the process's device memory
+(nvidia-smi peak, CUDA context included); "vs FP32" is mIoU against the PyTorch FP32 masks of the PC.
+
+| Model | Runtime | Encoder ms | Decoder ms | End-to-end ms | GPU mem MB | RSS MB | mIoU GT box | GT point | vs FP32 |
+|---|---|---|---|---|---|---|---|---|---|
+| efficientsam-ti | 1. PyTorch FP32 | 165.6 | 6.57 | 174.1 | 612 | 1,386 | 79.80 | 44.46 | (reference) |
+| efficientsam-ti | 1. PyTorch FP16 | 106.5 | 5.32 | 113.8 | 604 | 1,626 | 79.75 | 44.45 | 99.89 |
+| efficientsam-ti | 2. ONNX Runtime CUDA EP FP32 | 101.0 | 6.16 | 109.0 | 1,396 | 1,335 | 79.80 | 44.46 | 99.97 |
+| efficientsam-ti | 2. ONNX Runtime TensorRT EP FP16 | 13.4 | 1.94 | 17.0 | 878 | 4,176 | 79.94 | 45.15 | 99.04 |
+| efficientsam-ti | 4. TensorRT FP16 + CUDA kernels | **13.4** | 1.78 | **15.8** | 562 | 906 | 79.93 | 45.16 | 99.04 |
+| efficientsam-ti | 7. pure CUDA | 20.7 | **1.58** | 23.0 | **222** | **254** | 79.80 | 44.45 | **99.96** |
+| efficientsam-ti | 7. pure CUDA, FP16-accumulate attention | 16.3 | 1.61 | 18.3 | 222 | 254 | 79.80 | 44.45 | 99.95 |
+| efficientsam-ti | 7. pure CUDA, cuBLAS GEMMs | 24.1 | 1.95 | 26.6 | 312 | 516 | 79.80 | 44.45 | 99.97 |
+| efficientsam-ti | 7. pure CUDA, no CUDA graphs | 20.3 | 1.61 | 22.5 | 222 | 254 | 79.80 | 44.45 | 99.96 |
+| efficientsam-s | 1. PyTorch FP32 | 345.7 | 6.62 | 354.3 | 1,064 | 1,365 | 81.81 | 54.61 | (reference) |
+| efficientsam-s | 1. PyTorch FP16 | 216.4 | 5.15 | 223.5 | 1,054 | 1,614 | 81.85 | 54.60 | 99.93 |
+| efficientsam-s | 2. ONNX Runtime CUDA EP FP32 | 209.7 | 6.17 | 217.5 | 2,546 | 1,392 | 81.81 | 54.51 | 99.86 |
+| efficientsam-s | 2. ONNX Runtime TensorRT EP FP16 | 27.9 | 1.96 | 31.8 | 988 | 4,446 | 81.80 | 54.31 | 99.53 |
+| efficientsam-s | 4. TensorRT FP16 + CUDA kernels | **28.0** | 1.83 | **30.4** | 608 | 890 | 81.80 | 54.20 | 99.42 |
+| efficientsam-s | 7. pure CUDA | 47.3 | **1.62** | 49.4 | **274** | **288** | 81.77 | 54.51 | 99.77 |
+| efficientsam-s | 7. pure CUDA, FP16-accumulate attention | 39.6 | 1.69 | 41.8 | 274 | 288 | 81.77 | 54.61 | **99.89** |
+| efficientsam-s | 7. pure CUDA, cuBLAS GEMMs | 51.9 | 1.98 | 54.4 | 412 | 524 | 81.77 | 54.51 | 99.77 |
+| efficientsam-s | 7. pure CUDA, no CUDA graphs | 46.9 | 1.67 | 49.0 | 274 | 288 | 81.77 | 54.51 | 99.77 |
+
+Interactive clicks on the PC (protocol of steps 5/6, a click = prompt upload + decoder + upscale + connected
+components): TensorRT + CUDA graph 1.91 ms (Ti) and 1.97 ms (S) per click, pure CUDA 1.84 and 1.97 ms; mIoU
+after 3 clicks 73.42 / 75.28 with TensorRT and 73.50 / 75.10 with the pure CUDA engine. Step 3 (TensorRT with
+PyTorch pre/post) and the full interactive table are in `results/pc_rtx3050/tables.md`.
+
+### On the Jetson Orin Nano
+
+The same library built for sm_87 on the board (CUDA 13.2, MAXN_SUPER), same protocol; the "vs FP32" reference is
+the PyTorch FP32 masks of the PC run (the Jetson FP32 masks of step 1 agree with them on GT mIoU to 0.01 points).
+Raw rows in `results/jetson_pure_cuda/`.
+
+| Model | Runtime | Encoder ms | Decoder ms | End-to-end ms | RSS MB | Power W | mIoU GT box | GT point | vs FP32 | ms per click |
+|---|---|---|---|---|---|---|---|---|---|---|
+| efficientsam-ti | 4. TensorRT FP16 + CUDA kernels | **26.9** | 4.02 | **31.7** | 1,453 | 16.1 | 79.93 | 45.16 | 99.03 | 4.49 |
+| efficientsam-ti | 7. pure CUDA | 36.8 | 4.03 | 41.4 | **399** | 17.6 | 79.80 | 44.45 | **99.96** | 5.08 |
+| efficientsam-s | 4. TensorRT FP16 + CUDA kernels | **59.8** | 4.02 | **65.1** | 1,467 | 17.4 | 81.85 | 54.30 | 99.49 | 4.51 |
+| efficientsam-s | 7. pure CUDA | 87.5 | 4.02 | 92.1 | **450** | 18.7 | 81.77 | 54.51 | **99.77** | 5.07 |
+
+The pure CUDA engine's weights and buffers take 136 MB (Ti) and 188 MB (S) of device memory. FP16 accumulation in
+the attention changes nothing on Orin (36.7 vs 36.8 ms for the Ti encoder): unlike the GeForce card, Orin's tensor
+cores run FP16 with FP32 accumulation at full rate.
+
+### Parity
+
+Per layer against the official PyTorch modules in FP32 (`pure_cuda/check_layers.py`, 10 images, 64 prompts;
+full table in `results/pc_rtx3050/tables.md`):
+
+| | EfficientSAM-Ti | EfficientSAM-S |
+|---|---|---|
+| encoder blocks, worst cosine similarity | 0.999999 | 0.999997 |
+| encoder blocks, worst max abs error / max abs value | 0.0037 | 0.0092 |
+| image embedding (neck) cosine | 1.000000 | 1.000000 |
+| decoder logits cosine, given the FP32 embedding (mean) | 1.000000 | 0.999845 |
+| 256×256 mask IoU vs FP32, full chain, mean (min) | 99.98 % (99.81) | 98.99 % (63.57) |
+
+The one low EfficientSAM-S mask is the best-of-three choice flipping between two candidates whose predicted IoU
+is nearly equal (the same effect as in the batched decoder above), not drift in the logits: the predicted IoUs
+themselves agree with FP32 to 0.2 %. Over the full 298
+prompts the pure CUDA masks agree with FP32 at 99.96 % (Ti) and 99.77 % (S), against 99.04 % and 99.42 % for
+TensorRT FP16 on the same GPU. `sam_bench --selftest` also checks the GEMM (max relative error 1.1e-6) and the
+flash attention (4.1e-4; 3.3e-3 with FP16 accumulation) against reference kernels.
+
+### Where the time goes, and what the ablations show
+
+Encoder on the PC, eager run with an event between ops (`sam_bench --profile`), ms:
+
+| Op | Ti | Ti, FP16-acc attention | S | S, FP16-acc attention |
+|---|---|---|---|---|
+| flash attention (12 layers) | 13.77 | 8.94 | 25.35 | 16.21 |
+| QKV GEMM | 1.22 | – | 4.36 | – |
+| fc1 GEMM + GELU | 1.89 | – | 6.23 | – |
+| fc2 GEMM + residual | 1.57 | – | 5.94 | – |
+| projection GEMM + residual | 0.88 | – | 1.80 | – |
+| LayerNorm | 0.86 | – | 1.69 | – |
+| neck | 0.79 | – | 0.88 | – |
+
+- **Attention is more than half of the encoder, and its accumulator precision decides the gap to TensorRT on the
+  PC.** GeForce Ampere runs FP16 tensor-core math with FP32 accumulation at half the rate of FP16 accumulation.
+  Accumulating QKᵀ and each 64-key block of PV in FP16 (then adding into FP32) takes the attention from 13.8 to
+  8.9 ms for Ti and from 25.3 to 16.2 ms for S, at 99.95 / 99.89 % mIoU against FP32, still above TensorRT's
+  99.04 / 99.42 %. The GEMMs, which still accumulate in FP32, are the next place to look for the remaining
+  16.3 vs 13.4 ms (Ti).
+- **The decoder is faster than TensorRT's** (1.58 vs 1.78 ms on the PC; equal on the Jetson): 11 tokens make it a
+  latency problem, and the engine precomputes everything that does not depend on the prompt (the first layer's
+  projections of the image embedding) once per image, runs the token-side linear layers as one warp per output
+  column, and only runs the hypernetwork of the mask it picks.
+- **cuBLAS is slower inside the engine** (24.1 vs 20.7 ms encoder for Ti) although on its own it is the faster GEMM
+  for most shapes (own GEMM / cuBLAS FP16 output: 0.78–1.30, table in `results/pc_rtx3050/tables.md`). The engine
+  needs bias, GELU, residual adds and head-major scatters fused into the GEMM's store; with cuBLAS those become a
+  second kernel and an FP32 round trip through memory.
+- **CUDA graphs barely matter here** (22.5 ms without, 23.0 with, within noise): each encoder kernel runs for tens
+  to hundreds of microseconds, so launch overhead is small; the graph's value is a click with no host work.
+- **On the Jetson the GEMMs are the second problem.** Ti encoder there: attention 18.8 ms, GEMMs 14.7 ms, the rest
+  3.6 ms (`results/jetson_pure_cuda/sam_bench.jsonl`). The GEMM tile sizes were chosen by measurement on the PC;
+  Orin has 8 SMs against the RTX 3050's 18 and would need its own tile choice.
+
 ## Where the time goes
 
 **One image, one prompt (step 4, SAM 2.1 small, 83.6 ms):** encoder 78.1 ms (93 %), decoder 4.59, pre 0.48,
@@ -351,6 +485,13 @@ it.
   captured, and that warm-up run of the click body updated the "previous logits" buffer, so the captured graph
   started from the wrong mask. The fix was to keep the stateful copy (logits → next mask input) outside the
   graph. The rows from the buggy version are in `results/dropped_rows.jsonl`.
+- **A hand-written engine can beat TensorRT where the work is small and lose where it is big.** The pure CUDA
+  decoder is faster than TensorRT's because it can skip work TensorRT cannot know is skippable (prompt-independent
+  projections, the two unused mask heads); the encoder is 1.2–1.7× slower because TensorRT's attention and GEMM
+  kernels are tuned per GPU and use FP16 accumulation where it pays. In exchange the process is small (250–450 MB RSS,
+  220–270 MB of GPU memory on the PC) and its masks are closer to FP32 than any FP16 TensorRT build here.
+- **Accumulator precision is a speed setting on GeForce cards and not on Orin.** The same FP16-accumulate change
+  made the PC's attention 35–36 % faster and did nothing on the Jetson.
 - **Build times in a shared queue need the tool's own number.** The first engine-build times included waiting for
   the GPU lock; the times in the tables come from `trtexec`'s "Engine built in" line instead
   (`tools/fix_build_times.py`).
@@ -368,6 +509,8 @@ it.
 | INT8 decoder | not attempted: the decoder is 4–5 ms and launch/latency-bound, not compute-bound |
 | SAM 2.1 base+ and large | not in scope (small models for an 8 GB board) |
 | MobileSAM, FastSAM | excluded by choice of model sources |
+| SAM 2.1 in the pure CUDA engine | not done: step 7 covers EfficientSAM-Ti and -S only (the Hiera encoder and SAM 2.1's decoder with its mask input are not written) |
+| Pure CUDA GEMM tiles for Orin | not done: the tile choice was measured on the RTX 3050 and used as is on the Jetson |
 
 ## Running it
 
@@ -387,13 +530,31 @@ venv/bin/python s0_prepare_data.py   # the 50-image subset (data/subset.json) an
 - `tools/profile_pipeline.sh <model>` writes the Nsight Systems kernel summary and the TensorRT per-layer profile.
 - Not part of the folder: `models/` (checkpoints, 465 MB), `third_party/` (model code, 571 MB), `engines/` (ONNX
   files and TensorRT engines, about 2 GB for all four models), `data/coco/` and `refs/` (the FP32 reference
-  masks); all are rebuilt by the scripts above.
+  masks), and the pure CUDA weight files (`*.bin`, 36 MB for Ti, 71 MB for S); all are rebuilt by the scripts.
+
+On an x86 PC with an NVIDIA GPU, the pure CUDA engine and the baselines on the same GPU (`results/pc_rtx3050/`):
+
+```bash
+cmake -S pure_cuda -B pure_cuda/build -DCMAKE_BUILD_TYPE=Release && cmake --build pure_cuda/build -j 3
+cmake -S pure_cuda -B pure_cuda/build_cublas -DSAM_CUBLAS_ABLATION=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build pure_cuda/build_cublas -j 3
+export SAM_MODELS=models SAM_RESULTS=results/pc_rtx3050 WEIGHTS_DIR=pure_cuda/build BUILD=pure_cuda/build \
+       BUILD_CUBLAS=pure_cuda/build_cublas PY=python
+tools/run_pc_rtx3050.sh baselines efficientsam-ti   # steps 1-6 (PyTorch, ONNX Runtime, TensorRT FP16)
+tools/run_pc_rtx3050.sh purecuda efficientsam-ti    # weight export, sam_bench, per-layer parity, step 7 and ablations
+python tools/report_pc.py                           # results/pc_rtx3050/tables.md
+```
+
+- The TensorRT engines on the PC are built with the TensorRT Python API (`tools/build_engines_pyapi.py`), the same
+  settings as `build_engines.sh`.
+- The pure CUDA engine alone needs only CMake, the CUDA toolkit and PyTorch on the CPU for the one-time weight
+  export; see `pure_cuda/README.md`. CMake builds for sm_86 (RTX 30xx) and sm_87 (Jetson Orin).
 
 ## Files
 
 | Path | What |
 |---|---|
-| `common.py` | models, data, prompts, IoU, reference masks, `tegrastats` monitor, result writer |
+| `common.py` | models, data, prompts, IoU, reference masks, `tegrastats` (Jetson) or `nvidia-smi` (PC) monitor, result writer |
 | `models.py` | the exportable encoder / decoder wrappers for both model families |
 | `bench.py` | the timing loop shared by steps 1–4, PyTorch pre/post-processing |
 | `s0_prepare_models.sh`, `s0_prepare_data.py` | setup and the evaluation subset |
@@ -401,9 +562,12 @@ venv/bin/python s0_prepare_data.py   # the 50-image subset (data/subset.json) an
 | `export_onnx.py`, `build_engines.sh`, `trt_common.py` | ONNX export (with checks), engine builds, TensorRT runner |
 | `quantize_int8.py`, `quantize_int8_qdq.py` | the two INT8 encoders |
 | `gpu_pipeline.py`, `cuda/kernels.cu` | the PyTorch-free pipeline and its CUDA kernels |
+| `pure_cuda/` | the pure CUDA engine: weight export, CUDA sources, CMake build, C++ benchmark, ctypes binding, per-layer parity check |
+| `s7_pure_cuda.py` | step 7: the pure CUDA engine on the benchmark and in the interactive protocol |
+| `tools/run_pc_rtx3050.sh`, `tools/build_engines_pyapi.py`, `tools/pc_extras.py`, `tools/report_pc.py` | the PC runs, TensorRT builds with the Python API, and `results/pc_rtx3050/tables.md` |
 | `tools/` | parity and kernel checks, profiling, result images |
 | `report.py` | `results/results.jsonl` → `results/tables.md` |
-| `results/` | raw results, tables, dropped rows, engine builds, checks, profiles |
+| `results/` | raw results, tables, dropped rows, engine builds, checks, profiles; `pc_rtx3050/` (the PC runs) and `jetson_pure_cuda/` (step 7 on the Jetson) |
 | `data/subset.json` | the 50 images, 149 objects and their prompts |
 | `images/` | result images and their credits |
 

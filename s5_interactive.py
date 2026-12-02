@@ -25,24 +25,7 @@ from gpu_pipeline import GpuPipeline
 CLICKS = 3
 
 
-def next_click(pred, gt):
-    fn = np.logical_and(gt, ~pred)
-    fp = np.logical_and(pred, ~gt)
-    best = None
-    for err, label in ((fn, 1), (fp, 0)):
-        n, lab, st, _ = cv2.connectedComponentsWithStats(err.astype(np.uint8), connectivity=8)
-        if n <= 1:
-            continue
-        k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
-        area = st[k, cv2.CC_STAT_AREA]
-        if best is None or area > best[0]:
-            best = (area, lab == k, label)
-    if best is None:
-        return None
-    region = np.pad(best[1].astype(np.uint8), 1)
-    dt = cv2.distanceTransform(region, cv2.DIST_L2, 5)[1:-1, 1:-1]
-    y, x = np.unravel_index(int(np.argmax(dt)), dt.shape)
-    return (int(x), int(y), best[2])
+next_click = C.next_click
 
 
 class Clicker:
@@ -154,7 +137,8 @@ def main():
         s = {**meta, "type": "summary", "status": "ok"}
         for k in ("click_ms", "click1_ms", "click2plus_ms", "click_p90_ms", "enc_ms", "gpu_util_pct", "power_in_w",
                   "power_cpu_gpu_w"):
-            s[k] = round(C.median([r.get(k) for r in rows]), 3)
+            vals = [r[k] for r in rows if r.get(k) is not None]
+            s[k] = round(C.median(vals), 3) if vals else None
         s.update({k: v for k, v in rows[0].items() if k.startswith("miou")})
         s.update(tg.summary())
         s["max_rss_mb"] = C.max_rss_mb()
